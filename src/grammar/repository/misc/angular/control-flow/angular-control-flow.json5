@@ -9,6 +9,9 @@
           include: '#control-flow-expression-parenthesis',
         },
         {
+          include: '#control-flow-default',
+        },
+        {
           include: '#control-flow-expression-no-parenthesis',
         },
       ],

@@ -3107,6 +3107,191 @@
 >-->
 #^^^ html-template.ng comment.block.html punctuation.definition.comment.end.html
 >
+>ANGULAR SWITCH EXHAUSTIVENESS
+#^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ html-template.ng
+>
+>@switch (role) { @case ('admin') @case ('editor') { Edit } @default { Read } }
+#^ html-template.ng meta.ng.control-flow.expression entity.other.html.ng.control-flow meta.ng-control-flow.prefix.html html-template.ng.control-flow.prefix
+# ^^^^^^ html-template.ng meta.ng.control-flow.expression entity.other.html.ng.control-flow meta.ng-control-flow.prefix.html html-template.ng.control-flow.keyword
+#       ^ html-template.ng meta.ng.control-flow.expression
+#        ^ html-template.ng meta.ng.control-flow.expression meta.brace.round.ts
+#         ^^^^ html-template.ng meta.ng.control-flow.expression variable.other.property.ts
+#             ^ html-template.ng meta.ng.control-flow.expression meta.brace.round.ts
+#              ^^^ html-template.ng
+#                 ^ html-template.ng meta.ng.control-flow.expression entity.other.html.ng.control-flow meta.ng-control-flow.prefix.html html-template.ng.control-flow.prefix
+#                  ^^^^ html-template.ng meta.ng.control-flow.expression entity.other.html.ng.control-flow meta.ng-control-flow.prefix.html html-template.ng.control-flow.keyword
+#                      ^ html-template.ng meta.ng.control-flow.expression
+#                       ^ html-template.ng meta.ng.control-flow.expression meta.brace.round.ts
+#                        ^ html-template.ng meta.ng.control-flow.expression string.quoted.single.ts punctuation.definition.string.begin.ts
+#                         ^^^^^ html-template.ng meta.ng.control-flow.expression string.quoted.single.ts
+#                              ^ html-template.ng meta.ng.control-flow.expression string.quoted.single.ts punctuation.definition.string.end.ts
+#                               ^ html-template.ng meta.ng.control-flow.expression meta.brace.round.ts
+#                                ^ html-template.ng
+#                                 ^ html-template.ng meta.ng.control-flow.expression entity.other.html.ng.control-flow meta.ng-control-flow.prefix.html html-template.ng.control-flow.prefix
+#                                  ^^^^ html-template.ng meta.ng.control-flow.expression entity.other.html.ng.control-flow meta.ng-control-flow.prefix.html html-template.ng.control-flow.keyword
+#                                      ^ html-template.ng meta.ng.control-flow.expression
+#                                       ^ html-template.ng meta.ng.control-flow.expression meta.brace.round.ts
+#                                        ^ html-template.ng meta.ng.control-flow.expression string.quoted.single.ts punctuation.definition.string.begin.ts
+#                                         ^^^^^^ html-template.ng meta.ng.control-flow.expression string.quoted.single.ts
+#                                               ^ html-template.ng meta.ng.control-flow.expression string.quoted.single.ts punctuation.definition.string.end.ts
+#                                                ^ html-template.ng meta.ng.control-flow.expression meta.brace.round.ts
+#                                                 ^^^^^^^^^^ html-template.ng
+#                                                           ^ html-template.ng control-flow.ng entity.other.html.ng.control-flow meta.ng-control-flow.prefix.html html-template.ng.control-flow.prefix
+#                                                            ^^^^^^^ html-template.ng control-flow.ng entity.other.html.ng.control-flow meta.ng-control-flow.prefix.html html-template.ng.control-flow.keyword
+#                                                                   ^ html-template.ng control-flow.ng
+#                                                                    ^ html-template.ng control-flow.ng meta.brace.curly.ts
+#                                                                     ^^^^^^^^^^ html-template.ng
+><!--              ^^^^            ^^^^ html-template.ng.control-flow.keyword
+#^^^^ html-template.ng comment.block.html punctuation.definition.comment.begin.html
+#    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ html-template.ng comment.block.html
+>-->
+#^^^ html-template.ng comment.block.html punctuation.definition.comment.end.html
+>@switch (role) { @case ('admin') { Edit } @default never; } <p>OK</p>
+#^ html-template.ng meta.ng.control-flow.expression entity.other.html.ng.control-flow meta.ng-control-flow.prefix.html html-template.ng.control-flow.prefix
+# ^^^^^^ html-template.ng meta.ng.control-flow.expression entity.other.html.ng.control-flow meta.ng-control-flow.prefix.html html-template.ng.control-flow.keyword
+#       ^ html-template.ng meta.ng.control-flow.expression
+#        ^ html-template.ng meta.ng.control-flow.expression meta.brace.round.ts
+#         ^^^^ html-template.ng meta.ng.control-flow.expression variable.other.property.ts
+#             ^ html-template.ng meta.ng.control-flow.expression meta.brace.round.ts
+#              ^^^ html-template.ng
+#                 ^ html-template.ng meta.ng.control-flow.expression entity.other.html.ng.control-flow meta.ng-control-flow.prefix.html html-template.ng.control-flow.prefix
+#                  ^^^^ html-template.ng meta.ng.control-flow.expression entity.other.html.ng.control-flow meta.ng-control-flow.prefix.html html-template.ng.control-flow.keyword
+#                      ^ html-template.ng meta.ng.control-flow.expression
+#                       ^ html-template.ng meta.ng.control-flow.expression meta.brace.round.ts
+#                        ^ html-template.ng meta.ng.control-flow.expression string.quoted.single.ts punctuation.definition.string.begin.ts
+#                         ^^^^^ html-template.ng meta.ng.control-flow.expression string.quoted.single.ts
+#                              ^ html-template.ng meta.ng.control-flow.expression string.quoted.single.ts punctuation.definition.string.end.ts
+#                               ^ html-template.ng meta.ng.control-flow.expression meta.brace.round.ts
+#                                ^^^^^^^^^^ html-template.ng
+#                                          ^ html-template.ng control-flow.ng entity.other.html.ng.control-flow meta.ng-control-flow.prefix.html html-template.ng.control-flow.prefix
+#                                           ^^^^^^^ html-template.ng control-flow.ng entity.other.html.ng.control-flow meta.ng-control-flow.prefix.html html-template.ng.control-flow.keyword
+#                                                  ^ html-template.ng control-flow.ng
+#                                                   ^^^^^ html-template.ng control-flow.ng keyword.control.never.ts html-template.ng.control-flow.keyword
+#                                                        ^ html-template.ng control-flow.ng punctuation.terminator.statement.ts
+#                                                         ^^^ html-template.ng
+#                                                            ^ html-template.ng meta.tag.structure.p.start.html punctuation.definition.tag.begin.html
+#                                                             ^ html-template.ng meta.tag.structure.p.start.html entity.name.tag.html html-template.tag.html
+#                                                              ^ html-template.ng meta.tag.structure.p.end.html punctuation.definition.tag.end.html
+#                                                               ^^ html-template.ng
+#                                                                 ^^ html-template.ng meta.tag.structure.p.start.html punctuation.definition.tag.begin.html
+#                                                                   ^ html-template.ng meta.tag.structure.p.start.html entity.name.tag.html html-template.tag.html
+#                                                                    ^ html-template.ng meta.tag.structure.p.end.html punctuation.definition.tag.end.html
+><!--                                               ^^^^^ keyword.control.never.ts html-template.ng.control-flow.keyword
+#^^^^ html-template.ng comment.block.html punctuation.definition.comment.begin.html
+#    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ html-template.ng comment.block.html
+>-->
+#^^^ html-template.ng comment.block.html punctuation.definition.comment.end.html
+>@switch (state.kind) { @case ('ok') { Done } @default never(state); } <p>OK</p>
+#^ html-template.ng meta.ng.control-flow.expression entity.other.html.ng.control-flow meta.ng-control-flow.prefix.html html-template.ng.control-flow.prefix
+# ^^^^^^ html-template.ng meta.ng.control-flow.expression entity.other.html.ng.control-flow meta.ng-control-flow.prefix.html html-template.ng.control-flow.keyword
+#       ^ html-template.ng meta.ng.control-flow.expression
+#        ^ html-template.ng meta.ng.control-flow.expression meta.brace.round.ts
+#         ^^^^^ html-template.ng meta.ng.control-flow.expression variable.other.object.ts
+#              ^ html-template.ng meta.ng.control-flow.expression keyword.operator.punctuation html-template.ng.expression.operator.navigator
+#               ^^^^ html-template.ng meta.ng.control-flow.expression variable.other.property.ts
+#                   ^ html-template.ng meta.ng.control-flow.expression meta.brace.round.ts
+#                    ^^^ html-template.ng
+#                       ^ html-template.ng meta.ng.control-flow.expression entity.other.html.ng.control-flow meta.ng-control-flow.prefix.html html-template.ng.control-flow.prefix
+#                        ^^^^ html-template.ng meta.ng.control-flow.expression entity.other.html.ng.control-flow meta.ng-control-flow.prefix.html html-template.ng.control-flow.keyword
+#                            ^ html-template.ng meta.ng.control-flow.expression
+#                             ^ html-template.ng meta.ng.control-flow.expression meta.brace.round.ts
+#                              ^ html-template.ng meta.ng.control-flow.expression string.quoted.single.ts punctuation.definition.string.begin.ts
+#                               ^^ html-template.ng meta.ng.control-flow.expression string.quoted.single.ts
+#                                 ^ html-template.ng meta.ng.control-flow.expression string.quoted.single.ts punctuation.definition.string.end.ts
+#                                  ^ html-template.ng meta.ng.control-flow.expression meta.brace.round.ts
+#                                   ^^^^^^^^^^ html-template.ng
+#                                             ^ html-template.ng control-flow.ng entity.other.html.ng.control-flow meta.ng-control-flow.prefix.html html-template.ng.control-flow.prefix
+#                                              ^^^^^^^ html-template.ng control-flow.ng entity.other.html.ng.control-flow meta.ng-control-flow.prefix.html html-template.ng.control-flow.keyword
+#                                                     ^ html-template.ng control-flow.ng
+#                                                      ^^^^^ html-template.ng control-flow.ng keyword.control.never.ts html-template.ng.control-flow.keyword
+#                                                           ^ html-template.ng control-flow.ng meta.brace.round.ts
+#                                                            ^^^^^ html-template.ng control-flow.ng variable.other.property.ts
+#                                                                 ^ html-template.ng control-flow.ng meta.brace.round.ts
+#                                                                  ^ html-template.ng control-flow.ng punctuation.terminator.statement.ts
+#                                                                   ^^^ html-template.ng
+#                                                                      ^ html-template.ng meta.tag.structure.p.start.html punctuation.definition.tag.begin.html
+#                                                                       ^ html-template.ng meta.tag.structure.p.start.html entity.name.tag.html html-template.tag.html
+#                                                                        ^ html-template.ng meta.tag.structure.p.end.html punctuation.definition.tag.end.html
+#                                                                         ^^ html-template.ng
+#                                                                           ^^ html-template.ng meta.tag.structure.p.start.html punctuation.definition.tag.begin.html
+#                                                                             ^ html-template.ng meta.tag.structure.p.start.html entity.name.tag.html html-template.tag.html
+#                                                                              ^ html-template.ng meta.tag.structure.p.end.html punctuation.definition.tag.end.html
+><!--                                                  ^^^^^ keyword.control.never.ts html-template.ng.control-flow.keyword
+#^^^^ html-template.ng comment.block.html punctuation.definition.comment.begin.html
+#    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ html-template.ng comment.block.html
+>-->
+#^^^ html-template.ng comment.block.html punctuation.definition.comment.end.html
+>@switch (kind) { @case (1) { One } @default    never; }
+#^ html-template.ng meta.ng.control-flow.expression entity.other.html.ng.control-flow meta.ng-control-flow.prefix.html html-template.ng.control-flow.prefix
+# ^^^^^^ html-template.ng meta.ng.control-flow.expression entity.other.html.ng.control-flow meta.ng-control-flow.prefix.html html-template.ng.control-flow.keyword
+#       ^ html-template.ng meta.ng.control-flow.expression
+#        ^ html-template.ng meta.ng.control-flow.expression meta.brace.round.ts
+#         ^^^^ html-template.ng meta.ng.control-flow.expression variable.other.property.ts
+#             ^ html-template.ng meta.ng.control-flow.expression meta.brace.round.ts
+#              ^^^ html-template.ng
+#                 ^ html-template.ng meta.ng.control-flow.expression entity.other.html.ng.control-flow meta.ng-control-flow.prefix.html html-template.ng.control-flow.prefix
+#                  ^^^^ html-template.ng meta.ng.control-flow.expression entity.other.html.ng.control-flow meta.ng-control-flow.prefix.html html-template.ng.control-flow.keyword
+#                      ^ html-template.ng meta.ng.control-flow.expression
+#                       ^ html-template.ng meta.ng.control-flow.expression meta.brace.round.ts
+#                        ^ html-template.ng meta.ng.control-flow.expression constant.numeric.decimal.ts
+#                         ^ html-template.ng meta.ng.control-flow.expression meta.brace.round.ts
+#                          ^^^^^^^^^ html-template.ng
+#                                   ^ html-template.ng control-flow.ng entity.other.html.ng.control-flow meta.ng-control-flow.prefix.html html-template.ng.control-flow.prefix
+#                                    ^^^^^^^ html-template.ng control-flow.ng entity.other.html.ng.control-flow meta.ng-control-flow.prefix.html html-template.ng.control-flow.keyword
+#                                           ^^^^ html-template.ng control-flow.ng
+#                                               ^^^^^ html-template.ng control-flow.ng keyword.control.never.ts html-template.ng.control-flow.keyword
+#                                                    ^ html-template.ng control-flow.ng punctuation.terminator.statement.ts
+#                                                     ^^^ html-template.ng
+><!--                                                ^ punctuation.terminator.statement.ts
+#^^^^ html-template.ng comment.block.html punctuation.definition.comment.begin.html
+#    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ html-template.ng comment.block.html
+>-->
+#^^^ html-template.ng comment.block.html punctuation.definition.comment.end.html
+>
+>@switch (state.kind) {
+#^ html-template.ng meta.ng.control-flow.expression entity.other.html.ng.control-flow meta.ng-control-flow.prefix.html html-template.ng.control-flow.prefix
+# ^^^^^^ html-template.ng meta.ng.control-flow.expression entity.other.html.ng.control-flow meta.ng-control-flow.prefix.html html-template.ng.control-flow.keyword
+#       ^ html-template.ng meta.ng.control-flow.expression
+#        ^ html-template.ng meta.ng.control-flow.expression meta.brace.round.ts
+#         ^^^^^ html-template.ng meta.ng.control-flow.expression variable.other.object.ts
+#              ^ html-template.ng meta.ng.control-flow.expression keyword.operator.punctuation html-template.ng.expression.operator.navigator
+#               ^^^^ html-template.ng meta.ng.control-flow.expression variable.other.property.ts
+#                   ^ html-template.ng meta.ng.control-flow.expression meta.brace.round.ts
+#                    ^^^ html-template.ng
+>  @case ('ok') { Done }
+#^^ html-template.ng
+#  ^ html-template.ng meta.ng.control-flow.expression entity.other.html.ng.control-flow meta.ng-control-flow.prefix.html html-template.ng.control-flow.prefix
+#   ^^^^ html-template.ng meta.ng.control-flow.expression entity.other.html.ng.control-flow meta.ng-control-flow.prefix.html html-template.ng.control-flow.keyword
+#       ^ html-template.ng meta.ng.control-flow.expression
+#        ^ html-template.ng meta.ng.control-flow.expression meta.brace.round.ts
+#         ^ html-template.ng meta.ng.control-flow.expression string.quoted.single.ts punctuation.definition.string.begin.ts
+#          ^^ html-template.ng meta.ng.control-flow.expression string.quoted.single.ts
+#            ^ html-template.ng meta.ng.control-flow.expression string.quoted.single.ts punctuation.definition.string.end.ts
+#             ^ html-template.ng meta.ng.control-flow.expression meta.brace.round.ts
+#              ^^^^^^^^^^ html-template.ng
+>  @default
+#^^ html-template.ng
+#  ^ html-template.ng control-flow.ng entity.other.html.ng.control-flow meta.ng-control-flow.prefix.html html-template.ng.control-flow.prefix
+#   ^^^^^^^ html-template.ng control-flow.ng entity.other.html.ng.control-flow meta.ng-control-flow.prefix.html html-template.ng.control-flow.keyword
+>    never(state.never());
+#^^^^ html-template.ng control-flow.ng
+#    ^^^^^ html-template.ng control-flow.ng keyword.control.never.ts html-template.ng.control-flow.keyword
+#         ^ html-template.ng control-flow.ng meta.brace.round.ts
+#          ^^^^^ html-template.ng control-flow.ng variable.other.object.ts
+#               ^ html-template.ng control-flow.ng keyword.operator.punctuation html-template.ng.expression.operator.navigator
+#                ^^^^^ html-template.ng control-flow.ng entity.name.function.ts
+#                     ^ html-template.ng control-flow.ng meta.brace.round.ts
+#                      ^ html-template.ng control-flow.ng meta.brace.round.ts
+#                       ^ html-template.ng control-flow.ng meta.brace.round.ts
+#                        ^ html-template.ng control-flow.ng punctuation.terminator.statement.ts
+><!--            ^^^^^ entity.name.function.ts
+#^^^^ html-template.ng comment.block.html punctuation.definition.comment.begin.html
+#    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ html-template.ng comment.block.html
+>-->
+#^^^ html-template.ng comment.block.html punctuation.definition.comment.end.html
+>}
+#^^ html-template.ng
+>
 >ANGULAR CONTROL FLOW
 #^^^^^^^^^^^^^^^^^^^^^ html-template.ng
 >

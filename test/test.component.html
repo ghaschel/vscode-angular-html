@@ -438,6 +438,29 @@ ANGULAR ARROW FUNCTIONS
 <!--                         ^^^^^^^^^^ keyword.operator.expression.instanceof.ts
 -->
 
+ANGULAR SWITCH EXHAUSTIVENESS
+
+@switch (role) { @case ('admin') @case ('editor') { Edit } @default { Read } }
+<!--              ^^^^            ^^^^ html-template.ng.control-flow.keyword
+-->
+@switch (role) { @case ('admin') { Edit } @default never; } <p>OK</p>
+<!--                                               ^^^^^ keyword.control.never.ts html-template.ng.control-flow.keyword
+-->
+@switch (state.kind) { @case ('ok') { Done } @default never(state); } <p>OK</p>
+<!--                                                  ^^^^^ keyword.control.never.ts html-template.ng.control-flow.keyword
+-->
+@switch (kind) { @case (1) { One } @default    never; }
+<!--                                                ^ punctuation.terminator.statement.ts
+-->
+
+@switch (state.kind) {
+  @case ('ok') { Done }
+  @default
+    never(state.never());
+<!--            ^^^^^ entity.name.function.ts
+-->
+}
+
 ANGULAR CONTROL FLOW
 
 @if (

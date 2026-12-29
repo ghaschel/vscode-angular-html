@@ -2653,7 +2653,44 @@
           "include": "#control-flow-expression-parenthesis"
         },
         {
+          "include": "#control-flow-default"
+        },
+        {
           "include": "#control-flow-expression-no-parenthesis"
+        }
+      ]
+    },
+    "control-flow-default": {
+      "name": "control-flow.ng",
+      "begin": "(@)(default)(?=\\s|\\{)\\s*",
+      "beginCaptures": {
+        "1": {
+          "name": "entity.other.html.ng.control-flow meta.ng-control-flow.prefix.html html-template.ng.control-flow.prefix"
+        },
+        "2": {
+          "name": "entity.other.html.ng.control-flow meta.ng-control-flow.prefix.html html-template.ng.control-flow.keyword"
+        }
+      },
+      "end": "(\\s*\\{)|(;)|(?=\\})",
+      "endCaptures": {
+        "1": {
+          "name": "meta.brace.curly.ts"
+        },
+        "2": {
+          "name": "punctuation.terminator.statement.ts"
+        }
+      },
+      "patterns": [
+        {
+          "match": "(?:\\G|^)\\s*(never)(?=\\s*(?:[;(]|$))",
+          "captures": {
+            "1": {
+              "name": "keyword.control.never.ts html-template.ng.control-flow.keyword"
+            }
+          }
+        },
+        {
+          "include": "#angular-expression"
         }
       ]
     },

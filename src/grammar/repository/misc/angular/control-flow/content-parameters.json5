@@ -1,0 +1,29 @@
+{
+  repository: {
+    'content-parameters': {
+      begin: '\\G(?<=@content)\\s*(\\()',
+      beginCaptures: {
+        '1': { name: 'meta.brace.round.ts' },
+      },
+      end: '(?=\\))',
+      patterns: [
+        {
+          name: 'entity.name.section.ng',
+          match: '[_$[:alpha:]][_$[:alnum:]]*',
+        },
+        {
+          begin: ';',
+          beginCaptures: {
+            '0': { name: 'punctuation.terminator.statement.ts' },
+          },
+          end: '(?=\\))',
+          patterns: [
+            { include: '#var-keywords' },
+            { name: 'variable.parameter.ts', match: '[_$[:alpha:]][_$[:alnum:]]*' },
+            { include: '#punctuation-comma' },
+          ],
+        },
+      ],
+    },
+  },
+}

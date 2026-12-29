@@ -2,16 +2,13 @@
   repository: {
     'control-flow-expression-parenthesis': {
       name: 'meta.ng.control-flow.expression',
-      begin: '((@)([a-zA-Z]+))\\s*(\\()',
+      begin: '((@)([a-zA-Z]+))(?=\\s*\\()',
       beginCaptures: {
         '2': {
           name: 'entity.other.html.ng.control-flow meta.ng-control-flow.prefix.html html-template.ng.control-flow.prefix',
         },
         '3': {
           name: 'entity.other.html.ng.control-flow meta.ng-control-flow.prefix.html html-template.ng.control-flow.keyword',
-        },
-        '4': {
-          name: 'meta.brace.round.ts',
         },
       },
       // In @if (ok) {{{ value }}}, the block opens immediately before the interpolation.
@@ -25,6 +22,15 @@
         },
       },
       patterns: [
+        // Dispatch on the block name before consuming the opening parenthesis.
+        { include: '#content-parameters' },
+        { include: '#error-parameters' },
+        {
+          match: '\\G\\s*(\\()',
+          captures: {
+            '1': { name: 'meta.brace.round.ts' },
+          },
+        },
         {
           name: 'keyword.control.on.ts',
           match: '\\s*(on)\\s*',

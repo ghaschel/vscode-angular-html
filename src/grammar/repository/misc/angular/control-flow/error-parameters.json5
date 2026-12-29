@@ -1,0 +1,30 @@
+{
+  repository: {
+    'error-parameters': {
+      begin: '\\G(?<=@error)\\s*(\\()',
+      beginCaptures: {
+        '1': { name: 'meta.brace.round.ts' },
+      },
+      end: '(?=\\))',
+      patterns: [
+        {
+          begin: '(?:\\G|^|(?<=;))\\s*(when)(?!\\s*=)\\s+',
+          beginCaptures: {
+            '1': { name: 'keyword.control.when.ts html-template.ng.control-flow.keyword' },
+          },
+          end: '(?=[;)])',
+          patterns: [
+            { include: '#angular-expression' },
+          ],
+        },
+        { include: '#var-keywords' },
+        { name: 'variable.language.error.ng', match: '\\$error(?![_$[:alnum:]])' },
+        { name: 'variable.language.reset.ng', match: '\\$reset(?![_$[:alnum:]])' },
+        { name: 'variable.parameter.ts', match: '[_$[:alpha:]][_$[:alnum:]]*' },
+        { name: 'keyword.operator.assignment.ts', match: '=' },
+        { include: '#punctuation-comma' },
+        { include: '#punctuation-semicolon' },
+      ],
+    },
+  },
+}

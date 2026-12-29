@@ -461,6 +461,36 @@ ANGULAR SWITCH EXHAUSTIVENESS
 -->
 }
 
+ANGULAR CONTENT AND ERROR BOUNDARIES
+
+<Card>
+  @content(header) { Title }
+<!--       ^^^^^^ entity.name.section.ng
+-->
+  @content(items; let item, index) { {{ index }}. {{ item }} }
+<!--                  ^^^^  ^^^^^ variable.parameter.ts
+-->
+</Card>
+
+@boundary {
+  <widget />
+} @error (let err; reset = $reset; when isRenderError(err)) {
+<!--                               ^^^^ keyword.control.when.ts html-template.ng.control-flow.keyword
+-->
+  {{ err.message }}
+  <button (click)="reset()">Retry</button>
+} @error {
+  {{ $error.message }}
+  <button (click)="$reset()">Retry</button>
+<!--               ^^^^^^ entity.name.function.ts
+-->
+}
+
+@boundary { <app-card /> }
+@error (let problem = $error, retry = $reset) { {{ problem }} }
+<!--                                  ^^^^^^ variable.language.reset.ng
+-->
+
 ANGULAR CONTROL FLOW
 
 @if (

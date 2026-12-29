@@ -2660,6 +2660,42 @@
         }
       ]
     },
+    "content-parameters": {
+      "begin": "\\G(?<=@content)\\s*(\\()",
+      "beginCaptures": {
+        "1": {
+          "name": "meta.brace.round.ts"
+        }
+      },
+      "end": "(?=\\))",
+      "patterns": [
+        {
+          "name": "entity.name.section.ng",
+          "match": "[_$[:alpha:]][_$[:alnum:]]*"
+        },
+        {
+          "begin": ";",
+          "beginCaptures": {
+            "0": {
+              "name": "punctuation.terminator.statement.ts"
+            }
+          },
+          "end": "(?=\\))",
+          "patterns": [
+            {
+              "include": "#var-keywords"
+            },
+            {
+              "name": "variable.parameter.ts",
+              "match": "[_$[:alpha:]][_$[:alnum:]]*"
+            },
+            {
+              "include": "#punctuation-comma"
+            }
+          ]
+        }
+      ]
+    },
     "control-flow-default": {
       "name": "control-flow.ng",
       "begin": "(@)(default)(?=\\s|\\{)\\s*",
@@ -2733,16 +2769,13 @@
     },
     "control-flow-expression-parenthesis": {
       "name": "meta.ng.control-flow.expression",
-      "begin": "((@)([a-zA-Z]+))\\s*(\\()",
+      "begin": "((@)([a-zA-Z]+))(?=\\s*\\()",
       "beginCaptures": {
         "2": {
           "name": "entity.other.html.ng.control-flow meta.ng-control-flow.prefix.html html-template.ng.control-flow.prefix"
         },
         "3": {
           "name": "entity.other.html.ng.control-flow meta.ng-control-flow.prefix.html html-template.ng.control-flow.keyword"
-        },
-        "4": {
-          "name": "meta.brace.round.ts"
         }
       },
       "end": "(\\))(?:\\s*(\\{)(?=\\{\\{))?",
@@ -2755,6 +2788,20 @@
         }
       },
       "patterns": [
+        {
+          "include": "#content-parameters"
+        },
+        {
+          "include": "#error-parameters"
+        },
+        {
+          "match": "\\G\\s*(\\()",
+          "captures": {
+            "1": {
+              "name": "meta.brace.round.ts"
+            }
+          }
+        },
         {
           "name": "keyword.control.on.ts",
           "match": "\\s*(on)\\s*"
@@ -2790,6 +2837,56 @@
       "patterns": [
         {
           "include": "#angular-expression"
+        }
+      ]
+    },
+    "error-parameters": {
+      "begin": "\\G(?<=@error)\\s*(\\()",
+      "beginCaptures": {
+        "1": {
+          "name": "meta.brace.round.ts"
+        }
+      },
+      "end": "(?=\\))",
+      "patterns": [
+        {
+          "begin": "(?:\\G|^|(?<=;))\\s*(when)(?!\\s*=)\\s+",
+          "beginCaptures": {
+            "1": {
+              "name": "keyword.control.when.ts html-template.ng.control-flow.keyword"
+            }
+          },
+          "end": "(?=[;)])",
+          "patterns": [
+            {
+              "include": "#angular-expression"
+            }
+          ]
+        },
+        {
+          "include": "#var-keywords"
+        },
+        {
+          "name": "variable.language.error.ng",
+          "match": "\\$error(?![_$[:alnum:]])"
+        },
+        {
+          "name": "variable.language.reset.ng",
+          "match": "\\$reset(?![_$[:alnum:]])"
+        },
+        {
+          "name": "variable.parameter.ts",
+          "match": "[_$[:alpha:]][_$[:alnum:]]*"
+        },
+        {
+          "name": "keyword.operator.assignment.ts",
+          "match": "="
+        },
+        {
+          "include": "#punctuation-comma"
+        },
+        {
+          "include": "#punctuation-semicolon"
         }
       ]
     },

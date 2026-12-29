@@ -24,6 +24,10 @@
         { include: '#tag-generic-attribute' },
         { include: '#tag-events-attribute' },
         { include: '#string-double-quoted-capture' },
+        { include: '#string-single-quoted' },
+        // Match unquoted URLs such as href=//example.com before looking for comments.
+        { include: '#string-unquoted' },
+        { include: '#tag-attribute-comments' },
         { include: '#tag-minified-boolean-attributes' },
       ],
     },

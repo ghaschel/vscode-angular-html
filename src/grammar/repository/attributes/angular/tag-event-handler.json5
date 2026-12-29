@@ -43,6 +43,13 @@
       end: '(")',
       patterns: [
         {
+          name: 'comment.line.double-slash.ts',
+          match: '(//)[^"\\r\\n]*',
+          captures: {
+            '1': { name: 'punctuation.definition.comment.ts' },
+          },
+        },
+        {
           include: '#angular-expression',
         },
       ],

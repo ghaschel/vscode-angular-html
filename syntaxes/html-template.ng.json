@@ -278,6 +278,15 @@
           "include": "#string-double-quoted-capture"
         },
         {
+          "include": "#string-single-quoted"
+        },
+        {
+          "include": "#string-unquoted"
+        },
+        {
+          "include": "#tag-attribute-comments"
+        },
+        {
           "include": "#tag-minified-boolean-attributes"
         }
       ]
@@ -318,6 +327,27 @@
       "patterns": [
         {
           "include": "source.ts#regexp"
+        }
+      ]
+    },
+    "string-unquoted": {
+      "match": "(?<==)\\s*((?:[^\\s<>\"'/]|/(?!>))+)",
+      "captures": {
+        "1": {
+          "name": "string.unquoted.html"
+        }
+      }
+    },
+    "string-single-quoted": {
+      "name": "string.quoted.single.html",
+      "begin": "'",
+      "end": "'",
+      "patterns": [
+        {
+          "include": "#angular-interpolations"
+        },
+        {
+          "include": "#entities"
         }
       ]
     },
@@ -442,6 +472,34 @@
         }
       },
       "match": "(?<!\\[|\\()(@)\\b([\\w\\-\\_]+)([$]*)(?!=)[\\s]?"
+    },
+    "tag-attribute-comments": {
+      "patterns": [
+        {
+          "name": "comment.line.double-slash.html",
+          "match": "(//).*",
+          "captures": {
+            "1": {
+              "name": "punctuation.definition.comment.begin.html"
+            }
+          }
+        },
+        {
+          "name": "comment.block.html",
+          "begin": "/\\*",
+          "beginCaptures": {
+            "0": {
+              "name": "punctuation.definition.comment.begin.html"
+            }
+          },
+          "end": "\\*/",
+          "endCaptures": {
+            "0": {
+              "name": "punctuation.definition.comment.end.html"
+            }
+          }
+        }
+      ]
     },
     "tag-boolean-alt-template-variable": {
       "captures": {
@@ -668,6 +726,15 @@
       "begin": "(?<!\\[)(\\()(@)?([a-zA-Z0-9\\-_\\$]*)(?:\\.([a-zA-Z0-9\\-_\\%]+))?(?:\\.([a-zA-Z0-9\\-_\\%]+))*(\\))(=)(\")",
       "end": "(\")",
       "patterns": [
+        {
+          "name": "comment.line.double-slash.ts",
+          "match": "(//)[^\"\\r\\n]*",
+          "captures": {
+            "1": {
+              "name": "punctuation.definition.comment.ts"
+            }
+          }
+        },
         {
           "include": "#angular-expression"
         }

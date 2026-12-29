@@ -350,6 +350,38 @@ ANGULAR REGEX LITERALS
 <!--               ^^ keyword.operator.assignment.compound.ts
 -->
 
+ANGULAR ATTRIBUTE COMMENTS
+
+<input
+  // (click)="oldHandler()"
+  /* [disabled]="loading" */
+  (click)="save()" />
+<!--       ^^^^ entity.name.function.ts
+-->
+
+<app-card
+  /*
+  [title]="old"
+  */
+  [title]="title" />
+<svg><circle /* [attr.r]="old" */ [attr.r]="r" /></svg>
+
+<input /* x > y */ [value]="user()" />
+<!--      ^^^^^ comment.block.html
+-->
+<input
+  // x > y
+  [title]="user()" />
+<!--       ^^^^ entity.name.function.ts
+-->
+
+<a href="https://example.com" title="/* literal */">Go</a>
+<!--                                 ^^^^^^^^^^^^^ string.quoted.double.html
+-->
+<button (click)="save() // submit">Go</button>
+<!--                    ^^^^^^^^^ comment.line.double-slash.ts
+-->
+
 ANGULAR CONTROL FLOW
 
 @if (

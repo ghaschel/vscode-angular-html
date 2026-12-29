@@ -1,5 +1,20 @@
 {
   repository: {
+    'string-unquoted': {
+      match: '(?<==)\\s*((?:[^\\s<>"\'/]|/(?!>))+)',
+      captures: {
+        '1': { name: 'string.unquoted.html' },
+      },
+    },
+    'string-single-quoted': {
+      name: 'string.quoted.single.html',
+      begin: "'",
+      end: "'",
+      patterns: [
+        { include: '#angular-interpolations' },
+        { include: '#entities' },
+      ],
+    },
     'string-double-quoted-capture-between': {
       begin: '(?<=")',
       end: '(?=")',

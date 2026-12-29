@@ -5,7 +5,10 @@
       name: 'expression.ng',
       patterns: [
         {
-          include: 'source.ts#template'
+          include: 'source.ts#template',
+        },
+        {
+          include: 'source.ts#arrow-function',
         },
         {
           include: '#var-keywords',

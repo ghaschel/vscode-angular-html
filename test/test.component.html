@@ -410,6 +410,34 @@ ANGULAR SPREAD SYNTAX
 -->
 <div [title]="combined.title"></div>
 
+ANGULAR ARROW FUNCTIONS
+
+<widget [handler]="() => refresh()" />
+<!--                  ^^ meta.arrow.ts storage.type.function.arrow.ts
+-->
+{{ items.filter(i => i.active).length }}
+<!--            ^ variable.parameter.ts
+-->
+<app-list [sort]="(a, b) => a.id - b.id" />
+<!--               ^  ^ variable.parameter.ts
+-->
+
+@if (items.some(x => x.done)) {Done}
+@let filtered = items.filter(i => i.active);
+{{ items | filter: (x => x.active) }}
+<!--       ^^^^^^ entity.name.function.pipe.ng
+-->
+
+<widget [mapper]="x => ({...x, active: true})" />
+<!--                     ^^^ keyword.operator.spread.ts
+-->
+{{ items.filter(item => /red|blue/i.test(item.color)).length }}
+<!--                        ^ string.regexp.ts keyword.operator.or.regexp
+-->
+@if (items.some(item => item instanceof User)) {Found}
+<!--                         ^^^^^^^^^^ keyword.operator.expression.instanceof.ts
+-->
+
 ANGULAR CONTROL FLOW
 
 @if (

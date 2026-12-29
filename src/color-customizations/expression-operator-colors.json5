@@ -25,6 +25,10 @@
       configRule: 'vscode-angular-html.angularExpressionOperatorsAndNavigatorsColor',
     },
     {
+      scope: 'html-template.ng.expression.operator.spread',
+      configRule: 'vscode-angular-html.angularExpressionOperatorsAndNavigatorsColor',
+    },
+    {
       scope: 'html-template.ng.expression.operator.navigator',
       configRule: 'vscode-angular-html.angularExpressionOperatorsAndNavigatorsColor',
     },

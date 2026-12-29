@@ -1,0 +1,26 @@
+{
+  repository: {
+    // An @let initializer can contain object literals. Only the semicolon ends the declaration.
+    'control-flow-let': {
+      name: 'control-flow.ng',
+      begin: '(@)(let)\\s+',
+      beginCaptures: {
+        '1': {
+          name: 'entity.other.html.ng.control-flow meta.ng-control-flow.prefix.html html-template.ng.control-flow.prefix',
+        },
+        '2': {
+          name: 'entity.other.html.ng.control-flow meta.ng-control-flow.prefix.html html-template.ng.control-flow.keyword',
+        },
+      },
+      end: ';',
+      endCaptures: {
+        '0': {
+          name: 'punctuation.terminator.statement.ts',
+        },
+      },
+      patterns: [
+        { include: '#angular-expression' },
+      ],
+    },
+  },
+}

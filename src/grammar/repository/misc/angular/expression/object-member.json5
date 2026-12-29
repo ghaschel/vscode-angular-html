@@ -4,6 +4,14 @@
       patterns: [
         {
           name: 'meta.object.member.ts',
+          begin: '(?=\\.\\.\\.)',
+          end: '(?=,|\\})',
+          patterns: [
+            { include: '#angular-expression' },
+          ],
+        },
+        {
+          name: 'meta.object.member.ts',
           begin: '(?=(?:(?:\\\'[^\']*\\\')|(?:\\"[^"]*\\")|(?:\\[([^\\[\\]]|\\[[^\\[\\]]+\\])+\\]))\\s*:)',
           end: '(?=,|\\})',
           patterns: [

@@ -3,6 +3,9 @@
     'angular-control-flow': {
       patterns: [
         {
+          include: '#control-flow-let',
+        },
+        {
           include: '#control-flow-expression-parenthesis',
         },
         {

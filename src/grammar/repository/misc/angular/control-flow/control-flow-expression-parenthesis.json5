@@ -14,10 +14,14 @@
           name: 'meta.brace.round.ts',
         },
       },
-      end: '(\\))',
+      // In @if (ok) {{{ value }}}, the block opens immediately before the interpolation.
+      end: '(\\))(?:\\s*(\\{)(?=\\{\\{))?',
       endCaptures: {
-        '0': {
+        '1': {
           name: 'meta.brace.round.ts',
+        },
+        '2': {
+          name: 'meta.brace.curly.ts',
         },
       },
       patterns: [

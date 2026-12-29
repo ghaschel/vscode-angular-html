@@ -2647,6 +2647,9 @@
     "angular-control-flow": {
       "patterns": [
         {
+          "include": "#control-flow-let"
+        },
+        {
           "include": "#control-flow-expression-parenthesis"
         },
         {
@@ -2705,10 +2708,13 @@
           "name": "meta.brace.round.ts"
         }
       },
-      "end": "(\\))",
+      "end": "(\\))(?:\\s*(\\{)(?=\\{\\{))?",
       "endCaptures": {
-        "0": {
+        "1": {
           "name": "meta.brace.round.ts"
+        },
+        "2": {
+          "name": "meta.brace.curly.ts"
         }
       },
       "patterns": [
@@ -2727,6 +2733,29 @@
         }
       ]
     },
+    "control-flow-let": {
+      "name": "control-flow.ng",
+      "begin": "(@)(let)\\s+",
+      "beginCaptures": {
+        "1": {
+          "name": "entity.other.html.ng.control-flow meta.ng-control-flow.prefix.html html-template.ng.control-flow.prefix"
+        },
+        "2": {
+          "name": "entity.other.html.ng.control-flow meta.ng-control-flow.prefix.html html-template.ng.control-flow.keyword"
+        }
+      },
+      "end": ";",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.terminator.statement.ts"
+        }
+      },
+      "patterns": [
+        {
+          "include": "#angular-expression"
+        }
+      ]
+    },
     "angular-expression": {
       "name": "expression.ng",
       "patterns": [
@@ -2735,6 +2764,10 @@
         },
         {
           "include": "#var-keywords"
+        },
+        {
+          "name": "keyword.operator.spread.ts html-template.ng.expression.operator.spread",
+          "match": "\\.\\.\\."
         },
         {
           "include": "#operator-navigator"
@@ -3178,6 +3211,16 @@
     },
     "object-member": {
       "patterns": [
+        {
+          "name": "meta.object.member.ts",
+          "begin": "(?=\\.\\.\\.)",
+          "end": "(?=,|\\})",
+          "patterns": [
+            {
+              "include": "#angular-expression"
+            }
+          ]
+        },
         {
           "name": "meta.object.member.ts",
           "begin": "(?=(?:(?:\\'[^']*\\')|(?:\\\"[^\"]*\\\")|(?:\\[([^\\[\\]]|\\[[^\\[\\]]+\\])+\\]))\\s*:)",
@@ -3787,7 +3830,7 @@
               "include": "#angular-expression"
             }
           ],
-          "begin": "(\\{\\{\\{?)",
+          "begin": "(\\{\\{)",
           "endCaptures": {
             "0": {
               "name": "expression.ng"
@@ -3796,7 +3839,7 @@
               "name": "punctuation.definition.block.ts html-template.ng.interpolation.end"
             }
           },
-          "end": "(\\}\\}\\}?)",
+          "end": "(\\}\\})",
           "name": "expression.ng html-template.ng.interpolation.expression"
         }
       ]

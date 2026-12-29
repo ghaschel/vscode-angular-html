@@ -382,6 +382,34 @@ ANGULAR ATTRIBUTE COMMENTS
 <!--                    ^^^^^^^^^ comment.line.double-slash.ts
 -->
 
+ANGULAR SPREAD SYNTAX
+
+{{ [...items, ...extra].length }}
+<!--^^^ keyword.operator.spread.ts html-template.ng.expression.operator.spread
+-->
+<button (click)="save(...args)">Go</button>
+<button (click)="submit(...(data ?? []))">Go</button>
+<!--                    ^^^ keyword.operator.spread.ts
+-->
+
+<app-card [config]="{...defaults, active: true}" />
+<app-card [config]="{...defaults(), ...user.opts}" />
+<!--                    ^^^^^^^^ meta.object.member.ts entity.name.function.ts
+-->
+
+{{ {...defaults, enabled: true} | json }}
+{{{...defaults, enabled: true} | json}}
+<!--            ^^^^^^^ meta.objectliteral.ts meta.object-literal.key.ts
+-->
+@if (ok) {{{ user.name }}}
+<!--              ^^^^ variable.other.property.ts
+-->
+
+@let combined = {...defaults, ...options()};
+<!--                             ^^^^^^^ control-flow.ng meta.objectliteral.ts entity.name.function.ts
+-->
+<div [title]="combined.title"></div>
+
 ANGULAR CONTROL FLOW
 
 @if (

@@ -2263,7 +2263,7 @@
 #                  ^ html-template.ng control-flow.ng string.regexp.ts
 #                   ^ html-template.ng control-flow.ng string.regexp.ts punctuation.definition.string.end.ts
 #                    ^ html-template.ng control-flow.ng string.regexp.ts keyword.other.ts
-#                     ^ html-template.ng control-flow.ng meta.brace.curly.ts
+#                     ^ html-template.ng control-flow.ng punctuation.terminator.statement.ts
 #                      ^ html-template.ng
 #                       ^^ html-template.ng expression.ng html-template.ng.interpolation.expression expression.ng punctuation.definition.block.ts html-template.ng.interpolation.begin
 #                         ^ html-template.ng expression.ng html-template.ng.interpolation.expression
@@ -2622,6 +2622,241 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ html-template.ng comment.block.html
 >-->
 #^^^ html-template.ng comment.block.html punctuation.definition.comment.end.html
+>
+>ANGULAR SPREAD SYNTAX
+#^^^^^^^^^^^^^^^^^^^^^^ html-template.ng
+>
+>{{ [...items, ...extra].length }}
+#^^ html-template.ng expression.ng html-template.ng.interpolation.expression expression.ng punctuation.definition.block.ts html-template.ng.interpolation.begin
+#  ^ html-template.ng expression.ng html-template.ng.interpolation.expression
+#   ^ html-template.ng expression.ng html-template.ng.interpolation.expression meta.array.literal.ts meta.brace.square.ts
+#    ^^^ html-template.ng expression.ng html-template.ng.interpolation.expression meta.array.literal.ts keyword.operator.spread.ts html-template.ng.expression.operator.spread
+#       ^^^^^ html-template.ng expression.ng html-template.ng.interpolation.expression meta.array.literal.ts variable.other.property.ts
+#            ^ html-template.ng expression.ng html-template.ng.interpolation.expression meta.array.literal.ts keyword.operator.punctuation html-template.ng.expression.operator.navigator
+#             ^ html-template.ng expression.ng html-template.ng.interpolation.expression meta.array.literal.ts
+#              ^^^ html-template.ng expression.ng html-template.ng.interpolation.expression meta.array.literal.ts keyword.operator.spread.ts html-template.ng.expression.operator.spread
+#                 ^^^^^ html-template.ng expression.ng html-template.ng.interpolation.expression meta.array.literal.ts variable.other.property.ts
+#                      ^ html-template.ng expression.ng html-template.ng.interpolation.expression meta.array.literal.ts meta.brace.square.ts
+#                       ^ html-template.ng expression.ng html-template.ng.interpolation.expression keyword.operator.navigation html-template.ng.expression.operator.navigator
+#                        ^^^^^^ html-template.ng expression.ng html-template.ng.interpolation.expression variable.other.property.ts
+#                              ^ html-template.ng expression.ng html-template.ng.interpolation.expression
+#                               ^^ html-template.ng expression.ng html-template.ng.interpolation.expression expression.ng punctuation.definition.block.ts html-template.ng.interpolation.end
+><!--^^^ keyword.operator.spread.ts html-template.ng.expression.operator.spread
+#^^^^ html-template.ng comment.block.html punctuation.definition.comment.begin.html
+#    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ html-template.ng comment.block.html
+>-->
+#^^^ html-template.ng comment.block.html punctuation.definition.comment.end.html
+><button (click)="save(...args)">Go</button>
+#^ html-template.ng meta.element.structure.html meta.tag.structure.button.start.html punctuation.definition.tag.begin.html
+# ^^^^^^ html-template.ng meta.element.structure.html meta.tag.structure.button.start.html meta.tag.structure.html entity.name.tag.html html-template.tag.html
+#       ^ html-template.ng meta.element.structure.html
+#        ^ html-template.ng meta.element.structure.html meta.ng-binding.event.html meta.ng-binding.event.html entity.other.attribute-name.html entity.other.ng-binding-name.event.html punctuation.definition.ng-binding-name.begin.html
+#         ^^^^^ html-template.ng meta.element.structure.html meta.ng-binding.event.html meta.ng-binding.event.html entity.other.attribute-name.html entity.other.ng-binding-name.event.html	entity.other.ng-binding-name.click.html html-template.ng.attributes.event-handler
+#              ^ html-template.ng meta.element.structure.html meta.ng-binding.event.html meta.ng-binding.event.html entity.other.attribute-name.html entity.other.ng-binding-name.event.html punctuation.definition.ng-binding-name.end.html
+#               ^ html-template.ng meta.element.structure.html meta.ng-binding.event.html meta.ng-binding.event.html punctuation.separator.key-value.html punctuation.separator.key-value.html-template.ng
+#                ^ html-template.ng meta.element.structure.html meta.ng-binding.event.html meta.ng-binding.event.html string.quoted.double.html
+#                 ^^^^ html-template.ng meta.element.structure.html meta.ng-binding.event.html entity.name.function.ts
+#                     ^ html-template.ng meta.element.structure.html meta.ng-binding.event.html meta.brace.round.ts
+#                      ^^^ html-template.ng meta.element.structure.html meta.ng-binding.event.html keyword.operator.spread.ts html-template.ng.expression.operator.spread
+#                         ^^^^ html-template.ng meta.element.structure.html meta.ng-binding.event.html variable.other.property.ts
+#                             ^ html-template.ng meta.element.structure.html meta.ng-binding.event.html meta.brace.round.ts
+#                              ^ html-template.ng meta.element.structure.html meta.ng-binding.event.html meta.ng-binding.event.html string.quoted.double.html
+#                               ^ html-template.ng meta.element.structure.html meta.tag.structure.$2.end.html punctuation.definition.tag.end.html
+#                                ^^ html-template.ng
+#                                  ^^ html-template.ng meta.element.structure.html meta.tag.structure.button.start.html punctuation.definition.tag.begin.html
+#                                    ^^^^^^ html-template.ng meta.element.structure.html meta.tag.structure.button.start.html meta.tag.structure.html entity.name.tag.html html-template.tag.html
+#                                          ^ html-template.ng meta.element.structure.html meta.tag.structure.$2.end.html punctuation.definition.tag.end.html
+><button (click)="submit(...(data ?? []))">Go</button>
+#^ html-template.ng meta.element.structure.html meta.tag.structure.button.start.html punctuation.definition.tag.begin.html
+# ^^^^^^ html-template.ng meta.element.structure.html meta.tag.structure.button.start.html meta.tag.structure.html entity.name.tag.html html-template.tag.html
+#       ^ html-template.ng meta.element.structure.html
+#        ^ html-template.ng meta.element.structure.html meta.ng-binding.event.html meta.ng-binding.event.html entity.other.attribute-name.html entity.other.ng-binding-name.event.html punctuation.definition.ng-binding-name.begin.html
+#         ^^^^^ html-template.ng meta.element.structure.html meta.ng-binding.event.html meta.ng-binding.event.html entity.other.attribute-name.html entity.other.ng-binding-name.event.html	entity.other.ng-binding-name.click.html html-template.ng.attributes.event-handler
+#              ^ html-template.ng meta.element.structure.html meta.ng-binding.event.html meta.ng-binding.event.html entity.other.attribute-name.html entity.other.ng-binding-name.event.html punctuation.definition.ng-binding-name.end.html
+#               ^ html-template.ng meta.element.structure.html meta.ng-binding.event.html meta.ng-binding.event.html punctuation.separator.key-value.html punctuation.separator.key-value.html-template.ng
+#                ^ html-template.ng meta.element.structure.html meta.ng-binding.event.html meta.ng-binding.event.html string.quoted.double.html
+#                 ^^^^^^ html-template.ng meta.element.structure.html meta.ng-binding.event.html entity.name.function.ts
+#                       ^ html-template.ng meta.element.structure.html meta.ng-binding.event.html meta.brace.round.ts
+#                        ^^^ html-template.ng meta.element.structure.html meta.ng-binding.event.html keyword.operator.spread.ts html-template.ng.expression.operator.spread
+#                           ^ html-template.ng meta.element.structure.html meta.ng-binding.event.html meta.brace.round.ts
+#                            ^^^^ html-template.ng meta.element.structure.html meta.ng-binding.event.html variable.other.property.ts
+#                                ^ html-template.ng meta.element.structure.html meta.ng-binding.event.html
+#                                 ^ html-template.ng meta.element.structure.html meta.ng-binding.event.html keyword.operator.punctuation html-template.ng.expression.operator.navigator
+#                                  ^ html-template.ng meta.element.structure.html meta.ng-binding.event.html keyword.operator.punctuation html-template.ng.expression.operator.navigator
+#                                   ^ html-template.ng meta.element.structure.html meta.ng-binding.event.html
+#                                    ^ html-template.ng meta.element.structure.html meta.ng-binding.event.html meta.array.literal.ts meta.brace.square.ts
+#                                     ^ html-template.ng meta.element.structure.html meta.ng-binding.event.html meta.array.literal.ts meta.brace.square.ts
+#                                      ^ html-template.ng meta.element.structure.html meta.ng-binding.event.html meta.brace.round.ts
+#                                       ^ html-template.ng meta.element.structure.html meta.ng-binding.event.html meta.brace.round.ts
+#                                        ^ html-template.ng meta.element.structure.html meta.ng-binding.event.html meta.ng-binding.event.html string.quoted.double.html
+#                                         ^ html-template.ng meta.element.structure.html meta.tag.structure.$2.end.html punctuation.definition.tag.end.html
+#                                          ^^ html-template.ng
+#                                            ^^ html-template.ng meta.element.structure.html meta.tag.structure.button.start.html punctuation.definition.tag.begin.html
+#                                              ^^^^^^ html-template.ng meta.element.structure.html meta.tag.structure.button.start.html meta.tag.structure.html entity.name.tag.html html-template.tag.html
+#                                                    ^ html-template.ng meta.element.structure.html meta.tag.structure.$2.end.html punctuation.definition.tag.end.html
+><!--                    ^^^ keyword.operator.spread.ts
+#^^^^ html-template.ng comment.block.html punctuation.definition.comment.begin.html
+#    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ html-template.ng comment.block.html
+>-->
+#^^^ html-template.ng comment.block.html punctuation.definition.comment.end.html
+>
+><app-card [config]="{...defaults, active: true}" />
+#^ html-template.ng meta.element.custom.html meta.tag.custom.app-card.start.html punctuation.definition.tag.begin.html
+# ^^^^^^^^ html-template.ng meta.element.custom.html meta.tag.custom.app-card.start.html meta.tag.structure.html entity.name.tag.html html-template.tag.custom
+#         ^ html-template.ng meta.element.custom.html
+#          ^ html-template.ng meta.element.custom.html meta.ng-binding.property.html entity.other.attribute-name.html entity.other.ng-binding-name.property.html entity.other.ng-binding-name.binding.html punctuation.definition.ng-binding-name.begin.html
+#           ^^^^^^ html-template.ng meta.element.custom.html meta.ng-binding.property.html entity.other.attribute-name.html entity.other.ng-binding-name.property.html entity.other.ng-binding-name.binding.html entity.other.ng-binding-name.config.html html-template.ng.attributes.input-binding.first-level
+#                 ^ html-template.ng meta.element.custom.html meta.ng-binding.property.html entity.other.attribute-name.html entity.other.ng-binding-name.property.html entity.other.ng-binding-name.binding.html punctuation.definition.ng-binding-name.end.html
+#                  ^ html-template.ng meta.element.custom.html meta.ng-binding.property.html entity.other.attribute-name.html punctuation.separator.key-value.html punctuation.separator.key-value.html-template.ng
+#                   ^ html-template.ng meta.element.custom.html meta.ng-binding.property.html entity.other.attribute-name.html string.quoted.double.html
+#                    ^ html-template.ng meta.element.custom.html meta.objectliteral.ts punctuation.definition.block.ts
+#                     ^^^ html-template.ng meta.element.custom.html meta.objectliteral.ts meta.object.member.ts keyword.operator.spread.ts html-template.ng.expression.operator.spread
+#                        ^^^^^^^^ html-template.ng meta.element.custom.html meta.objectliteral.ts meta.object.member.ts variable.other.property.ts
+#                                ^ html-template.ng meta.element.custom.html meta.objectliteral.ts punctuation.separator.comma.ts
+#                                 ^ html-template.ng meta.element.custom.html meta.objectliteral.ts
+#                                  ^^^^^^ html-template.ng meta.element.custom.html meta.objectliteral.ts meta.object.member.ts meta.object-literal.key.ts
+#                                        ^ html-template.ng meta.element.custom.html meta.objectliteral.ts meta.object.member.ts meta.object-literal.key.ts punctuation.separator.key-value.ts
+#                                         ^ html-template.ng meta.element.custom.html meta.objectliteral.ts meta.object.member.ts
+#                                          ^^^^ html-template.ng meta.element.custom.html meta.objectliteral.ts meta.object.member.ts constant.language.boolean.true.ts
+#                                              ^ html-template.ng meta.element.custom.html meta.objectliteral.ts punctuation.definition.block.ts
+#                                               ^ html-template.ng meta.element.custom.html meta.ng-binding.property.html string.quoted.double.html
+#                                                ^ html-template.ng meta.element.custom.html
+#                                                 ^^ html-template.ng meta.element.custom.html meta.tag.custom.$4.end.html punctuation.definition.tag.end.html
+><app-card [config]="{...defaults(), ...user.opts}" />
+#^ html-template.ng meta.element.custom.html meta.tag.custom.app-card.start.html punctuation.definition.tag.begin.html
+# ^^^^^^^^ html-template.ng meta.element.custom.html meta.tag.custom.app-card.start.html meta.tag.structure.html entity.name.tag.html html-template.tag.custom
+#         ^ html-template.ng meta.element.custom.html
+#          ^ html-template.ng meta.element.custom.html meta.ng-binding.property.html entity.other.attribute-name.html entity.other.ng-binding-name.property.html entity.other.ng-binding-name.binding.html punctuation.definition.ng-binding-name.begin.html
+#           ^^^^^^ html-template.ng meta.element.custom.html meta.ng-binding.property.html entity.other.attribute-name.html entity.other.ng-binding-name.property.html entity.other.ng-binding-name.binding.html entity.other.ng-binding-name.config.html html-template.ng.attributes.input-binding.first-level
+#                 ^ html-template.ng meta.element.custom.html meta.ng-binding.property.html entity.other.attribute-name.html entity.other.ng-binding-name.property.html entity.other.ng-binding-name.binding.html punctuation.definition.ng-binding-name.end.html
+#                  ^ html-template.ng meta.element.custom.html meta.ng-binding.property.html entity.other.attribute-name.html punctuation.separator.key-value.html punctuation.separator.key-value.html-template.ng
+#                   ^ html-template.ng meta.element.custom.html meta.ng-binding.property.html entity.other.attribute-name.html string.quoted.double.html
+#                    ^ html-template.ng meta.element.custom.html meta.objectliteral.ts punctuation.definition.block.ts
+#                     ^^^ html-template.ng meta.element.custom.html meta.objectliteral.ts meta.object.member.ts keyword.operator.spread.ts html-template.ng.expression.operator.spread
+#                        ^^^^^^^^ html-template.ng meta.element.custom.html meta.objectliteral.ts meta.object.member.ts entity.name.function.ts
+#                                ^ html-template.ng meta.element.custom.html meta.objectliteral.ts meta.object.member.ts meta.brace.round.ts
+#                                 ^ html-template.ng meta.element.custom.html meta.objectliteral.ts meta.object.member.ts meta.brace.round.ts
+#                                  ^ html-template.ng meta.element.custom.html meta.objectliteral.ts punctuation.separator.comma.ts
+#                                   ^ html-template.ng meta.element.custom.html meta.objectliteral.ts
+#                                    ^^^ html-template.ng meta.element.custom.html meta.objectliteral.ts meta.object.member.ts keyword.operator.spread.ts html-template.ng.expression.operator.spread
+#                                       ^^^^ html-template.ng meta.element.custom.html meta.objectliteral.ts meta.object.member.ts variable.other.object.ts
+#                                           ^ html-template.ng meta.element.custom.html meta.objectliteral.ts meta.object.member.ts keyword.operator.punctuation html-template.ng.expression.operator.navigator
+#                                            ^^^^ html-template.ng meta.element.custom.html meta.objectliteral.ts meta.object.member.ts variable.other.property.ts
+#                                                ^ html-template.ng meta.element.custom.html meta.objectliteral.ts punctuation.definition.block.ts
+#                                                 ^ html-template.ng meta.element.custom.html meta.ng-binding.property.html string.quoted.double.html
+#                                                  ^ html-template.ng meta.element.custom.html
+#                                                   ^^ html-template.ng meta.element.custom.html meta.tag.custom.$4.end.html punctuation.definition.tag.end.html
+><!--                    ^^^^^^^^ meta.object.member.ts entity.name.function.ts
+#^^^^ html-template.ng comment.block.html punctuation.definition.comment.begin.html
+#    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ html-template.ng comment.block.html
+>-->
+#^^^ html-template.ng comment.block.html punctuation.definition.comment.end.html
+>
+>{{ {...defaults, enabled: true} | json }}
+#^^ html-template.ng expression.ng html-template.ng.interpolation.expression expression.ng punctuation.definition.block.ts html-template.ng.interpolation.begin
+#  ^ html-template.ng expression.ng html-template.ng.interpolation.expression
+#   ^ html-template.ng expression.ng html-template.ng.interpolation.expression meta.objectliteral.ts punctuation.definition.block.ts
+#    ^^^ html-template.ng expression.ng html-template.ng.interpolation.expression meta.objectliteral.ts meta.object.member.ts keyword.operator.spread.ts html-template.ng.expression.operator.spread
+#       ^^^^^^^^ html-template.ng expression.ng html-template.ng.interpolation.expression meta.objectliteral.ts meta.object.member.ts variable.other.property.ts
+#               ^ html-template.ng expression.ng html-template.ng.interpolation.expression meta.objectliteral.ts punctuation.separator.comma.ts
+#                ^ html-template.ng expression.ng html-template.ng.interpolation.expression meta.objectliteral.ts
+#                 ^^^^^^^ html-template.ng expression.ng html-template.ng.interpolation.expression meta.objectliteral.ts meta.object.member.ts meta.object-literal.key.ts
+#                        ^ html-template.ng expression.ng html-template.ng.interpolation.expression meta.objectliteral.ts meta.object.member.ts meta.object-literal.key.ts punctuation.separator.key-value.ts
+#                         ^ html-template.ng expression.ng html-template.ng.interpolation.expression meta.objectliteral.ts meta.object.member.ts
+#                          ^^^^ html-template.ng expression.ng html-template.ng.interpolation.expression meta.objectliteral.ts meta.object.member.ts constant.language.boolean.true.ts
+#                              ^ html-template.ng expression.ng html-template.ng.interpolation.expression meta.objectliteral.ts punctuation.definition.block.ts
+#                               ^ html-template.ng expression.ng html-template.ng.interpolation.expression
+#                                ^ html-template.ng expression.ng html-template.ng.interpolation.expression keyword.operator.logical.ts html-template.ng.expression.operator.logical
+#                                 ^ html-template.ng expression.ng html-template.ng.interpolation.expression
+#                                  ^^^^ html-template.ng expression.ng html-template.ng.interpolation.expression entity.name.function.pipe.ng
+#                                      ^ html-template.ng expression.ng html-template.ng.interpolation.expression
+#                                       ^^ html-template.ng expression.ng html-template.ng.interpolation.expression expression.ng punctuation.definition.block.ts html-template.ng.interpolation.end
+>{{{...defaults, enabled: true} | json}}
+#^^ html-template.ng expression.ng html-template.ng.interpolation.expression expression.ng punctuation.definition.block.ts html-template.ng.interpolation.begin
+#  ^ html-template.ng expression.ng html-template.ng.interpolation.expression meta.objectliteral.ts punctuation.definition.block.ts
+#   ^^^ html-template.ng expression.ng html-template.ng.interpolation.expression meta.objectliteral.ts meta.object.member.ts keyword.operator.spread.ts html-template.ng.expression.operator.spread
+#      ^^^^^^^^ html-template.ng expression.ng html-template.ng.interpolation.expression meta.objectliteral.ts meta.object.member.ts variable.other.property.ts
+#              ^ html-template.ng expression.ng html-template.ng.interpolation.expression meta.objectliteral.ts punctuation.separator.comma.ts
+#               ^ html-template.ng expression.ng html-template.ng.interpolation.expression meta.objectliteral.ts
+#                ^^^^^^^ html-template.ng expression.ng html-template.ng.interpolation.expression meta.objectliteral.ts meta.object.member.ts meta.object-literal.key.ts
+#                       ^ html-template.ng expression.ng html-template.ng.interpolation.expression meta.objectliteral.ts meta.object.member.ts meta.object-literal.key.ts punctuation.separator.key-value.ts
+#                        ^ html-template.ng expression.ng html-template.ng.interpolation.expression meta.objectliteral.ts meta.object.member.ts
+#                         ^^^^ html-template.ng expression.ng html-template.ng.interpolation.expression meta.objectliteral.ts meta.object.member.ts constant.language.boolean.true.ts
+#                             ^ html-template.ng expression.ng html-template.ng.interpolation.expression meta.objectliteral.ts punctuation.definition.block.ts
+#                              ^ html-template.ng expression.ng html-template.ng.interpolation.expression
+#                               ^ html-template.ng expression.ng html-template.ng.interpolation.expression keyword.operator.logical.ts html-template.ng.expression.operator.logical
+#                                ^ html-template.ng expression.ng html-template.ng.interpolation.expression
+#                                 ^^^^ html-template.ng expression.ng html-template.ng.interpolation.expression entity.name.function.pipe.ng
+#                                     ^^ html-template.ng expression.ng html-template.ng.interpolation.expression expression.ng punctuation.definition.block.ts html-template.ng.interpolation.end
+><!--            ^^^^^^^ meta.objectliteral.ts meta.object-literal.key.ts
+#^^^^ html-template.ng comment.block.html punctuation.definition.comment.begin.html
+#    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ html-template.ng comment.block.html
+>-->
+#^^^ html-template.ng comment.block.html punctuation.definition.comment.end.html
+>@if (ok) {{{ user.name }}}
+#^ html-template.ng meta.ng.control-flow.expression entity.other.html.ng.control-flow meta.ng-control-flow.prefix.html html-template.ng.control-flow.prefix
+# ^^ html-template.ng meta.ng.control-flow.expression entity.other.html.ng.control-flow meta.ng-control-flow.prefix.html html-template.ng.control-flow.keyword
+#   ^ html-template.ng meta.ng.control-flow.expression
+#    ^ html-template.ng meta.ng.control-flow.expression meta.brace.round.ts
+#     ^^ html-template.ng meta.ng.control-flow.expression variable.other.property.ts
+#       ^ html-template.ng meta.ng.control-flow.expression meta.brace.round.ts
+#        ^ html-template.ng meta.ng.control-flow.expression
+#         ^ html-template.ng meta.ng.control-flow.expression meta.brace.curly.ts
+#          ^^ html-template.ng expression.ng html-template.ng.interpolation.expression expression.ng punctuation.definition.block.ts html-template.ng.interpolation.begin
+#            ^ html-template.ng expression.ng html-template.ng.interpolation.expression
+#             ^^^^ html-template.ng expression.ng html-template.ng.interpolation.expression variable.other.object.ts
+#                 ^ html-template.ng expression.ng html-template.ng.interpolation.expression keyword.operator.navigation html-template.ng.expression.operator.navigator
+#                  ^^^^ html-template.ng expression.ng html-template.ng.interpolation.expression variable.other.property.ts
+#                      ^ html-template.ng expression.ng html-template.ng.interpolation.expression
+#                       ^^ html-template.ng expression.ng html-template.ng.interpolation.expression expression.ng punctuation.definition.block.ts html-template.ng.interpolation.end
+#                         ^^ html-template.ng
+><!--              ^^^^ variable.other.property.ts
+#^^^^ html-template.ng comment.block.html punctuation.definition.comment.begin.html
+#    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ html-template.ng comment.block.html
+>-->
+#^^^ html-template.ng comment.block.html punctuation.definition.comment.end.html
+>
+>@let combined = {...defaults, ...options()};
+#^ html-template.ng control-flow.ng entity.other.html.ng.control-flow meta.ng-control-flow.prefix.html html-template.ng.control-flow.prefix
+# ^^^ html-template.ng control-flow.ng entity.other.html.ng.control-flow meta.ng-control-flow.prefix.html html-template.ng.control-flow.keyword
+#    ^ html-template.ng control-flow.ng
+#     ^^^^^^^^ html-template.ng control-flow.ng variable.other.property.ts
+#             ^ html-template.ng control-flow.ng
+#              ^ html-template.ng control-flow.ng keyword.operator.assignment.ts
+#               ^ html-template.ng control-flow.ng
+#                ^ html-template.ng control-flow.ng meta.objectliteral.ts punctuation.definition.block.ts
+#                 ^^^ html-template.ng control-flow.ng meta.objectliteral.ts meta.object.member.ts keyword.operator.spread.ts html-template.ng.expression.operator.spread
+#                    ^^^^^^^^ html-template.ng control-flow.ng meta.objectliteral.ts meta.object.member.ts variable.other.property.ts
+#                            ^ html-template.ng control-flow.ng meta.objectliteral.ts punctuation.separator.comma.ts
+#                             ^ html-template.ng control-flow.ng meta.objectliteral.ts
+#                              ^^^ html-template.ng control-flow.ng meta.objectliteral.ts meta.object.member.ts keyword.operator.spread.ts html-template.ng.expression.operator.spread
+#                                 ^^^^^^^ html-template.ng control-flow.ng meta.objectliteral.ts meta.object.member.ts entity.name.function.ts
+#                                        ^ html-template.ng control-flow.ng meta.objectliteral.ts meta.object.member.ts meta.brace.round.ts
+#                                         ^ html-template.ng control-flow.ng meta.objectliteral.ts meta.object.member.ts meta.brace.round.ts
+#                                          ^ html-template.ng control-flow.ng meta.objectliteral.ts punctuation.definition.block.ts
+#                                           ^ html-template.ng control-flow.ng punctuation.terminator.statement.ts
+><!--                             ^^^^^^^ control-flow.ng meta.objectliteral.ts entity.name.function.ts
+#^^^^ html-template.ng comment.block.html punctuation.definition.comment.begin.html
+#    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ html-template.ng comment.block.html
+>-->
+#^^^ html-template.ng comment.block.html punctuation.definition.comment.end.html
+><div [title]="combined.title"></div>
+#^ html-template.ng meta.tag.structure.div.start.html punctuation.definition.tag.begin.html
+# ^^^ html-template.ng meta.tag.structure.div.start.html entity.name.tag.html html-template.tag.html
+#    ^ html-template.ng
+#     ^ html-template.ng meta.ng-binding.property.html entity.other.attribute-name.html entity.other.ng-binding-name.property.html entity.other.ng-binding-name.binding.html punctuation.definition.ng-binding-name.begin.html
+#      ^^^^^ html-template.ng meta.ng-binding.property.html entity.other.attribute-name.html entity.other.ng-binding-name.property.html entity.other.ng-binding-name.binding.html entity.other.ng-binding-name.title.html html-template.ng.attributes.input-binding.first-level
+#           ^ html-template.ng meta.ng-binding.property.html entity.other.attribute-name.html entity.other.ng-binding-name.property.html entity.other.ng-binding-name.binding.html punctuation.definition.ng-binding-name.end.html
+#            ^ html-template.ng meta.ng-binding.property.html entity.other.attribute-name.html punctuation.separator.key-value.html punctuation.separator.key-value.html-template.ng
+#             ^ html-template.ng meta.ng-binding.property.html entity.other.attribute-name.html string.quoted.double.html
+#              ^^^^^^^^ html-template.ng variable.other.object.ts
+#                      ^ html-template.ng keyword.operator.punctuation html-template.ng.expression.operator.navigator
+#                       ^^^^^ html-template.ng variable.other.property.ts
+#                            ^ html-template.ng meta.ng-binding.property.html string.quoted.double.html
+#                             ^ html-template.ng meta.tag.structure.div.end.html punctuation.definition.tag.end.html
+#                              ^^ html-template.ng meta.tag.structure.div.start.html punctuation.definition.tag.begin.html
+#                                ^^^ html-template.ng meta.tag.structure.div.start.html entity.name.tag.html html-template.tag.html
+#                                   ^ html-template.ng meta.tag.structure.div.end.html punctuation.definition.tag.end.html
 >
 >ANGULAR CONTROL FLOW
 #^^^^^^^^^^^^^^^^^^^^^ html-template.ng
@@ -3125,7 +3360,7 @@
 #                                                 ^^^^^^^^^^ html-template.ng control-flow.ng variable.other.object.ts
 #                                                           ^ html-template.ng control-flow.ng keyword.operator.punctuation html-template.ng.expression.operator.navigator
 #                                                            ^^^^^^^^^^^ html-template.ng control-flow.ng variable.other.property.ts
-#                                                                       ^ html-template.ng control-flow.ng meta.brace.curly.ts
+#                                                                       ^ html-template.ng control-flow.ng punctuation.terminator.statement.ts
 >
 >  @if (user$ | async; as user) {
 #^^ html-template.ng

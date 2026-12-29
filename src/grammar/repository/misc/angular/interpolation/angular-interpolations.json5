@@ -20,7 +20,8 @@
               include: '#angular-expression',
             },
           ],
-          begin: '(\\{\\{\\{?)',
+          // A third opening brace belongs to an object literal inside the interpolation.
+          begin: '(\\{\\{)',
           endCaptures: {
             '0': {
               name: 'expression.ng',
@@ -29,7 +30,7 @@
               name: 'punctuation.definition.block.ts html-template.ng.interpolation.end',
             },
           },
-          end: '(\\}\\}\\}?)',
+          end: '(\\}\\})',
           name: 'expression.ng html-template.ng.interpolation.expression',
         },
       ],

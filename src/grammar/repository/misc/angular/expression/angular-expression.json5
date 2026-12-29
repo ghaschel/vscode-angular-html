@@ -11,6 +11,10 @@
           include: '#var-keywords',
         },
         {
+          name: 'keyword.operator.spread.ts html-template.ng.expression.operator.spread',
+          match: '\\.\\.\\.',
+        },
+        {
           include: '#operator-navigator',
         },
         {

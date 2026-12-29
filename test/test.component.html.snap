@@ -2911,6 +2911,8 @@
 #^^ html-template.ng meta.element.primeng.html meta.tag.primeng.p-table.start.html punctuation.definition.tag.begin.html
 #  ^^^^^^^ html-template.ng meta.element.primeng.html meta.tag.primeng.p-table.start.html meta.tag.structure.html entity.name.tag.html.primeng entity.name.tag.html.primeng.p-table
 #         ^ html-template.ng meta.element.primeng.html meta.tag.primeng.$2.end.html punctuation.definition.tag.end.html
+>}
+#^^ html-template.ng
 >
 ><ng-template #sideNavContent>
 #^ html-template.ng meta.element.ng.html meta.tag.ng.ng-template.start.html punctuation.definition.tag.begin.html

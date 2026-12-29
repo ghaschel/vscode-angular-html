@@ -25,6 +25,10 @@
           name: 'keyword.control.on.ts',
           match: '\\s*(on)\\s*',
         },
+        // Consume the space after a clause keyword so a leading regex isn't read as division.
+        {
+          match: '(?<=\\bwhen|\\btrack|\\bof)\\s+(?=/)',
+        },
         {
           include: '#angular-expression',
         },

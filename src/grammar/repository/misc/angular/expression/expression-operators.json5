@@ -66,9 +66,25 @@
             },
           ],
         },
+        // After a value, a slash is division even if another slash follows.
+        // Match before whitespace, and leave opening binding quotes (=") for regex literals.
+        {
+          match: '(?x) (?<= [\\w$)\\]}\'`] | [^=]" | \\+\\+ | -- | [\\w$)\\]]! ) \\s* (?: (/=) | (/)(?![/*]) )',
+          captures: {
+            '1': {
+              name: 'keyword.operator.assignment.compound.ts html-template.ng.expression.operator.compound',
+            },
+            '2': {
+              name: 'keyword.operator.arithmetic.ts html-template.ng.expression.operator.arithmetic',
+            },
+          },
+        },
+        {
+          include: 'source.ts#regex',
+        },
         {
           name: 'keyword.operator.assignment.compound.ts html-template.ng.expression.operator.compound',
-          match: '\\*=|(?<!\\()/=|%=|\\+=|\\-=',
+          match: '\\*=|/=|%=|\\+=|\\-=',
         },
         {
           name: 'keyword.operator.assignment.compound.bitwise.ts html-template.ng.expression.operator.compound',
@@ -109,14 +125,6 @@
         {
           name: 'keyword.operator.arithmetic.ts html-template.ng.expression.operator.arithmetic',
           match: '%|\\*|/|-|\\+',
-        },
-        {
-          match: '(?<=[_$[:alnum:]])\\s*(/)(?![/*])',
-          captures: {
-            '1': {
-              name: 'keyword.operator.arithmetic.ts html-template.ng.expression.operator.arithmetic',
-            },
-          },
         },
       ],
     },

@@ -325,6 +325,30 @@ ANGULAR INTERPOLATIONS
 {{ `hello ${a() + `${test?.asdf()}`} me * 6` }}
 {{ 'hello' + a() + 'me * 6' }}
 
+ANGULAR REGEX LITERALS
+
+{{ /^[A-Z]+\d{2}$/i.test(code) }}
+{{ /[a-z]/v.test(code) }}
+{{ /red|blue/i.test(color) | json }}
+<!--   ^ string.regexp.ts keyword.operator.or.regexp
+-->
+<p title="{{ /one|two/i.test(text) }}"></p>
+<input [disabled]="!/^\d+$/u.test(id)" />
+@if (/^a|b$/i.test(code)) { <b>Match</b> }
+@let pattern = /a|b/g; {{ pattern.test(name) }}
+@defer (when /ready/.test(status)) { <p>Ready</p> }
+
+{{ /\(/.test(value) }}
+<p [title]="/[(]/.test(value) ? name : alt">After</p>
+{{ /[[]/.test(code) }} <b>OK</b>
+
+{{ total / count / scale }}
+<!--     ^       ^ keyword.operator.arithmetic.ts
+-->
+{{ total() / count / (scale + 1) }}
+<button (click)="n /= 2">Halve</button>
+<!--               ^^ keyword.operator.assignment.compound.ts
+-->
 
 ANGULAR CONTROL FLOW
 

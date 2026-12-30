@@ -2,7 +2,7 @@
   repository: {
     'ternary-expression': {
       begin: '(?=\\?(?![?.]))',
-      end: '(?=$|"|[;,})\\]])',
+      end: '(?=$|["\';,})\\]])',
       patterns: [
         {
           include: '#ternary-operator',

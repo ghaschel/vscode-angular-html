@@ -17,8 +17,11 @@
         '4': {
           name: 'punctuation.separator.key-value.html punctuation.separator.key-value.html-template.ng',
         },
-        '5': {
+        '6': {
           name: 'string.quoted.double.html',
+        },
+        '7': {
+          name: 'string.quoted.single.html',
         },
       },
       endCaptures: {
@@ -28,9 +31,12 @@
         '1': {
           name: 'string.quoted.double.html',
         },
+        '2': {
+          name: 'string.quoted.single.html',
+        },
       },
-      begin: '(#)\\b([\\w\\-\\_]+)([$]*)(=)(")',
-      end: '(")',
+      begin: '(#)\\b([\\w\\-\\_]+)([$]*)\\s*(=)\\s*((")|(\'))',
+      end: '(?=\\5)(?:(")|(\'))',
       patterns: [
         {
           include: '#angular-expression',

@@ -83,7 +83,7 @@
   ],
   "attr-no-duplication": false,
   "attr-unsafe-chars": true,
-  "attr-value-double-quotes": true,
+  "attr-value-double-quotes": false,
   "doctype-first": false,
   "doctype-html5": false,
   "id-class-ad-disabled": true,

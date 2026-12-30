@@ -3960,6 +3960,264 @@
 >-->
 #^^^ html-template.ng comment.block.html punctuation.definition.comment.end.html
 >
+>ANGULAR BINDING QUOTES AND WHITESPACE
+#^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ html-template.ng
+>
+><input [(ngModel)]='profile.name' />
+#^ html-template.ng meta.tag.structure.input.void.html punctuation.definition.tag.begin.html
+# ^^^^^ html-template.ng meta.tag.structure.input.void.html entity.name.tag.html html-template.tag.html
+#      ^ html-template.ng
+#       ^^ html-template.ng meta.ng-binding.two-way.html entity.other.attribute-name.html entity.other.ng-binding-name.property.html entity.other.ng-binding-name.two-way.html punctuation.definition.ng-binding-name.begin.html
+#         ^^^^^^^ html-template.ng meta.ng-binding.two-way.html entity.other.attribute-name.html entity.other.ng-binding-name.property.html entity.other.ng-binding-name.two-way.html	entity.other.ng-binding-name.ngModel.html html-template.ng.attributes.input-binding.first-level
+#                ^^ html-template.ng meta.ng-binding.two-way.html entity.other.attribute-name.html entity.other.ng-binding-name.property.html entity.other.ng-binding-name.two-way.html punctuation.definition.ng-binding-name.end.html
+#                  ^ html-template.ng meta.ng-binding.two-way.html entity.other.attribute-name.html punctuation.separator.key-value.html punctuation.separator.key-value.html-template.ng
+#                   ^ html-template.ng meta.ng-binding.two-way.html entity.other.attribute-name.html string.quoted.single.html
+#                    ^^^^^^^ html-template.ng variable.other.object.ts
+#                           ^ html-template.ng keyword.operator.punctuation html-template.ng.expression.operator.navigator
+#                            ^^^^ html-template.ng variable.other.property.ts
+#                                ^ html-template.ng meta.ng-binding.two-way.html string.quoted.single.html
+#                                 ^ html-template.ng
+#                                  ^^ html-template.ng meta.tag.structure.input.void.html punctuation.definition.tag.end.html
+><!--     ^^^^^^^ meta.ng-binding.two-way.html html-template.ng.attributes.input-binding.first-level
+#^^^^ html-template.ng comment.block.html punctuation.definition.comment.begin.html
+#    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ html-template.ng comment.block.html
+>-->
+#^^^ html-template.ng comment.block.html punctuation.definition.comment.end.html
+><input [formField]='profile.email' />
+#^ html-template.ng meta.tag.structure.input.void.html punctuation.definition.tag.begin.html
+# ^^^^^ html-template.ng meta.tag.structure.input.void.html entity.name.tag.html html-template.tag.html
+#      ^ html-template.ng
+#       ^ html-template.ng meta.ng-binding.property.html entity.other.attribute-name.html entity.other.ng-binding-name.property.html entity.other.ng-binding-name.binding.html punctuation.definition.ng-binding-name.begin.html
+#        ^^^^^^^^^ html-template.ng meta.ng-binding.property.html entity.other.attribute-name.html entity.other.ng-binding-name.property.html entity.other.ng-binding-name.binding.html entity.other.ng-binding-name.formField.html html-template.ng.attributes.input-binding.first-level
+#                 ^ html-template.ng meta.ng-binding.property.html entity.other.attribute-name.html entity.other.ng-binding-name.property.html entity.other.ng-binding-name.binding.html punctuation.definition.ng-binding-name.end.html
+#                  ^ html-template.ng meta.ng-binding.property.html entity.other.attribute-name.html punctuation.separator.key-value.html punctuation.separator.key-value.html-template.ng
+#                   ^ html-template.ng meta.ng-binding.property.html entity.other.attribute-name.html string.quoted.single.html
+#                    ^^^^^^^ html-template.ng variable.other.object.ts
+#                           ^ html-template.ng keyword.operator.punctuation html-template.ng.expression.operator.navigator
+#                            ^^^^^ html-template.ng variable.other.property.ts
+#                                 ^ html-template.ng meta.ng-binding.property.html string.quoted.single.html
+#                                  ^ html-template.ng
+#                                   ^^ html-template.ng meta.tag.structure.input.void.html punctuation.definition.tag.end.html
+><!--                        ^^^^^ variable.other.property.ts
+#^^^^ html-template.ng comment.block.html punctuation.definition.comment.begin.html
+#    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ html-template.ng comment.block.html
+>-->
+#^^^ html-template.ng comment.block.html punctuation.definition.comment.end.html
+><button (click)='n++' [disabled]='busy()'>Save</button>
+#^ html-template.ng meta.element.structure.html meta.tag.structure.button.start.html punctuation.definition.tag.begin.html
+# ^^^^^^ html-template.ng meta.element.structure.html meta.tag.structure.button.start.html meta.tag.structure.html entity.name.tag.html html-template.tag.html
+#       ^ html-template.ng meta.element.structure.html
+#        ^ html-template.ng meta.element.structure.html meta.ng-binding.event.html meta.ng-binding.event.html entity.other.attribute-name.html entity.other.ng-binding-name.event.html punctuation.definition.ng-binding-name.begin.html
+#         ^^^^^ html-template.ng meta.element.structure.html meta.ng-binding.event.html meta.ng-binding.event.html entity.other.attribute-name.html entity.other.ng-binding-name.event.html	entity.other.ng-binding-name.click.html html-template.ng.attributes.event-handler
+#              ^ html-template.ng meta.element.structure.html meta.ng-binding.event.html meta.ng-binding.event.html entity.other.attribute-name.html entity.other.ng-binding-name.event.html punctuation.definition.ng-binding-name.end.html
+#               ^ html-template.ng meta.element.structure.html meta.ng-binding.event.html meta.ng-binding.event.html punctuation.separator.key-value.html punctuation.separator.key-value.html-template.ng
+#                ^ html-template.ng meta.element.structure.html meta.ng-binding.event.html meta.ng-binding.event.html string.quoted.single.html
+#                 ^ html-template.ng meta.element.structure.html meta.ng-binding.event.html variable.other.property.ts
+#                  ^^ html-template.ng meta.element.structure.html meta.ng-binding.event.html keyword.operator.increment.ts
+#                    ^ html-template.ng meta.element.structure.html meta.ng-binding.event.html meta.ng-binding.event.html string.quoted.single.html
+#                     ^ html-template.ng meta.element.structure.html
+#                      ^ html-template.ng meta.element.structure.html meta.ng-binding.property.html entity.other.attribute-name.html entity.other.ng-binding-name.property.html entity.other.ng-binding-name.binding.html punctuation.definition.ng-binding-name.begin.html
+#                       ^^^^^^^^ html-template.ng meta.element.structure.html meta.ng-binding.property.html entity.other.attribute-name.html entity.other.ng-binding-name.property.html entity.other.ng-binding-name.binding.html entity.other.ng-binding-name.disabled.html html-template.ng.attributes.input-binding.first-level
+#                               ^ html-template.ng meta.element.structure.html meta.ng-binding.property.html entity.other.attribute-name.html entity.other.ng-binding-name.property.html entity.other.ng-binding-name.binding.html punctuation.definition.ng-binding-name.end.html
+#                                ^ html-template.ng meta.element.structure.html meta.ng-binding.property.html entity.other.attribute-name.html punctuation.separator.key-value.html punctuation.separator.key-value.html-template.ng
+#                                 ^ html-template.ng meta.element.structure.html meta.ng-binding.property.html entity.other.attribute-name.html string.quoted.single.html
+#                                  ^^^^ html-template.ng meta.element.structure.html entity.name.function.ts
+#                                      ^ html-template.ng meta.element.structure.html meta.brace.round.ts
+#                                       ^ html-template.ng meta.element.structure.html meta.brace.round.ts
+#                                        ^ html-template.ng meta.element.structure.html meta.ng-binding.property.html string.quoted.single.html
+#                                         ^ html-template.ng meta.element.structure.html meta.tag.structure.$2.end.html punctuation.definition.tag.end.html
+#                                          ^^^^ html-template.ng
+#                                              ^^ html-template.ng meta.element.structure.html meta.tag.structure.button.start.html punctuation.definition.tag.begin.html
+#                                                ^^^^^^ html-template.ng meta.element.structure.html meta.tag.structure.button.start.html meta.tag.structure.html entity.name.tag.html html-template.tag.html
+#                                                      ^ html-template.ng meta.element.structure.html meta.tag.structure.$2.end.html punctuation.definition.tag.end.html
+><!--              ^^ keyword.operator.increment.ts
+#^^^^ html-template.ng comment.block.html punctuation.definition.comment.begin.html
+#    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ html-template.ng comment.block.html
+>-->
+#^^^ html-template.ng comment.block.html punctuation.definition.comment.end.html
+><input [value] = "name()" />
+#^ html-template.ng meta.tag.structure.input.void.html punctuation.definition.tag.begin.html
+# ^^^^^ html-template.ng meta.tag.structure.input.void.html entity.name.tag.html html-template.tag.html
+#      ^ html-template.ng
+#       ^ html-template.ng meta.ng-binding.property.html entity.other.attribute-name.html entity.other.ng-binding-name.property.html entity.other.ng-binding-name.binding.html punctuation.definition.ng-binding-name.begin.html
+#        ^^^^^ html-template.ng meta.ng-binding.property.html entity.other.attribute-name.html entity.other.ng-binding-name.property.html entity.other.ng-binding-name.binding.html entity.other.ng-binding-name.value.html html-template.ng.attributes.input-binding.first-level
+#             ^ html-template.ng meta.ng-binding.property.html entity.other.attribute-name.html entity.other.ng-binding-name.property.html entity.other.ng-binding-name.binding.html punctuation.definition.ng-binding-name.end.html
+#              ^ html-template.ng meta.ng-binding.property.html entity.other.attribute-name.html
+#               ^ html-template.ng meta.ng-binding.property.html entity.other.attribute-name.html punctuation.separator.key-value.html punctuation.separator.key-value.html-template.ng
+#                ^ html-template.ng meta.ng-binding.property.html entity.other.attribute-name.html
+#                 ^ html-template.ng meta.ng-binding.property.html entity.other.attribute-name.html string.quoted.double.html
+#                  ^^^^ html-template.ng entity.name.function.ts
+#                      ^ html-template.ng meta.brace.round.ts
+#                       ^ html-template.ng meta.brace.round.ts
+#                        ^ html-template.ng meta.ng-binding.property.html string.quoted.double.html
+#                         ^ html-template.ng
+#                          ^^ html-template.ng meta.tag.structure.input.void.html punctuation.definition.tag.end.html
+><!--              ^^^^ entity.name.function.ts
+#^^^^ html-template.ng comment.block.html punctuation.definition.comment.begin.html
+#    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ html-template.ng comment.block.html
+>-->
+#^^^ html-template.ng comment.block.html punctuation.definition.comment.end.html
+><button (click) = "save()">Go</button>
+#^ html-template.ng meta.element.structure.html meta.tag.structure.button.start.html punctuation.definition.tag.begin.html
+# ^^^^^^ html-template.ng meta.element.structure.html meta.tag.structure.button.start.html meta.tag.structure.html entity.name.tag.html html-template.tag.html
+#       ^ html-template.ng meta.element.structure.html
+#        ^ html-template.ng meta.element.structure.html meta.ng-binding.event.html meta.ng-binding.event.html entity.other.attribute-name.html entity.other.ng-binding-name.event.html punctuation.definition.ng-binding-name.begin.html
+#         ^^^^^ html-template.ng meta.element.structure.html meta.ng-binding.event.html meta.ng-binding.event.html entity.other.attribute-name.html entity.other.ng-binding-name.event.html	entity.other.ng-binding-name.click.html html-template.ng.attributes.event-handler
+#              ^ html-template.ng meta.element.structure.html meta.ng-binding.event.html meta.ng-binding.event.html entity.other.attribute-name.html entity.other.ng-binding-name.event.html punctuation.definition.ng-binding-name.end.html
+#               ^ html-template.ng meta.element.structure.html meta.ng-binding.event.html meta.ng-binding.event.html
+#                ^ html-template.ng meta.element.structure.html meta.ng-binding.event.html meta.ng-binding.event.html punctuation.separator.key-value.html punctuation.separator.key-value.html-template.ng
+#                 ^ html-template.ng meta.element.structure.html meta.ng-binding.event.html meta.ng-binding.event.html
+#                  ^ html-template.ng meta.element.structure.html meta.ng-binding.event.html meta.ng-binding.event.html string.quoted.double.html
+#                   ^^^^ html-template.ng meta.element.structure.html meta.ng-binding.event.html entity.name.function.ts
+#                       ^ html-template.ng meta.element.structure.html meta.ng-binding.event.html meta.brace.round.ts
+#                        ^ html-template.ng meta.element.structure.html meta.ng-binding.event.html meta.brace.round.ts
+#                         ^ html-template.ng meta.element.structure.html meta.ng-binding.event.html meta.ng-binding.event.html string.quoted.double.html
+#                          ^ html-template.ng meta.element.structure.html meta.tag.structure.$2.end.html punctuation.definition.tag.end.html
+#                           ^^ html-template.ng
+#                             ^^ html-template.ng meta.element.structure.html meta.tag.structure.button.start.html punctuation.definition.tag.begin.html
+#                               ^^^^^^ html-template.ng meta.element.structure.html meta.tag.structure.button.start.html meta.tag.structure.html entity.name.tag.html html-template.tag.html
+#                                     ^ html-template.ng meta.element.structure.html meta.tag.structure.$2.end.html punctuation.definition.tag.end.html
+><!--               ^^^^ entity.name.function.ts
+#^^^^ html-template.ng comment.block.html punctuation.definition.comment.begin.html
+#    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ html-template.ng comment.block.html
+>-->
+#^^^ html-template.ng comment.block.html punctuation.definition.comment.end.html
+>
+><input [value] = 'user.name ?? "Guest"' />
+#^ html-template.ng meta.tag.structure.input.void.html punctuation.definition.tag.begin.html
+# ^^^^^ html-template.ng meta.tag.structure.input.void.html entity.name.tag.html html-template.tag.html
+#      ^ html-template.ng
+#       ^ html-template.ng meta.ng-binding.property.html entity.other.attribute-name.html entity.other.ng-binding-name.property.html entity.other.ng-binding-name.binding.html punctuation.definition.ng-binding-name.begin.html
+#        ^^^^^ html-template.ng meta.ng-binding.property.html entity.other.attribute-name.html entity.other.ng-binding-name.property.html entity.other.ng-binding-name.binding.html entity.other.ng-binding-name.value.html html-template.ng.attributes.input-binding.first-level
+#             ^ html-template.ng meta.ng-binding.property.html entity.other.attribute-name.html entity.other.ng-binding-name.property.html entity.other.ng-binding-name.binding.html punctuation.definition.ng-binding-name.end.html
+#              ^ html-template.ng meta.ng-binding.property.html entity.other.attribute-name.html
+#               ^ html-template.ng meta.ng-binding.property.html entity.other.attribute-name.html punctuation.separator.key-value.html punctuation.separator.key-value.html-template.ng
+#                ^ html-template.ng meta.ng-binding.property.html entity.other.attribute-name.html
+#                 ^ html-template.ng meta.ng-binding.property.html entity.other.attribute-name.html string.quoted.single.html
+#                  ^^^^ html-template.ng variable.other.object.ts
+#                      ^ html-template.ng keyword.operator.punctuation html-template.ng.expression.operator.navigator
+#                       ^^^^ html-template.ng variable.other.property.ts
+#                           ^ html-template.ng
+#                            ^^ html-template.ng keyword.operator.logical.ts html-template.ng.expression.operator.logical
+#                              ^ html-template.ng
+#                               ^ html-template.ng string.quoted.double.ts punctuation.definition.string.begin.ts
+#                                ^^^^^ html-template.ng string.quoted.double.ts
+#                                     ^ html-template.ng string.quoted.double.ts punctuation.definition.string.end.ts
+#                                      ^ html-template.ng meta.ng-binding.property.html string.quoted.single.html
+#                                       ^ html-template.ng
+#                                        ^^ html-template.ng meta.tag.structure.input.void.html punctuation.definition.tag.end.html
+><!--                            ^^^^^ string.quoted.double.ts
+#^^^^ html-template.ng comment.block.html punctuation.definition.comment.begin.html
+#    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ html-template.ng comment.block.html
+>-->
+#^^^ html-template.ng comment.block.html punctuation.definition.comment.end.html
+><input [disabled] = '/red|blue/i.test(color)' />
+#^ html-template.ng meta.tag.structure.input.void.html punctuation.definition.tag.begin.html
+# ^^^^^ html-template.ng meta.tag.structure.input.void.html entity.name.tag.html html-template.tag.html
+#      ^ html-template.ng
+#       ^ html-template.ng meta.ng-binding.property.html entity.other.attribute-name.html entity.other.ng-binding-name.property.html entity.other.ng-binding-name.binding.html punctuation.definition.ng-binding-name.begin.html
+#        ^^^^^^^^ html-template.ng meta.ng-binding.property.html entity.other.attribute-name.html entity.other.ng-binding-name.property.html entity.other.ng-binding-name.binding.html entity.other.ng-binding-name.disabled.html html-template.ng.attributes.input-binding.first-level
+#                ^ html-template.ng meta.ng-binding.property.html entity.other.attribute-name.html entity.other.ng-binding-name.property.html entity.other.ng-binding-name.binding.html punctuation.definition.ng-binding-name.end.html
+#                 ^ html-template.ng meta.ng-binding.property.html entity.other.attribute-name.html
+#                  ^ html-template.ng meta.ng-binding.property.html entity.other.attribute-name.html punctuation.separator.key-value.html punctuation.separator.key-value.html-template.ng
+#                   ^ html-template.ng meta.ng-binding.property.html entity.other.attribute-name.html
+#                    ^ html-template.ng meta.ng-binding.property.html entity.other.attribute-name.html string.quoted.single.html
+#                     ^ html-template.ng string.regexp.ts punctuation.definition.string.begin.ts
+#                      ^^^ html-template.ng string.regexp.ts
+#                         ^ html-template.ng string.regexp.ts keyword.operator.or.regexp
+#                          ^^^^ html-template.ng string.regexp.ts
+#                              ^ html-template.ng string.regexp.ts punctuation.definition.string.end.ts
+#                               ^ html-template.ng string.regexp.ts keyword.other.ts
+#                                ^ html-template.ng keyword.operator.punctuation html-template.ng.expression.operator.navigator
+#                                 ^^^^ html-template.ng entity.name.function.ts
+#                                     ^ html-template.ng meta.brace.round.ts
+#                                      ^^^^^ html-template.ng variable.other.property.ts
+#                                           ^ html-template.ng meta.brace.round.ts
+#                                            ^ html-template.ng meta.ng-binding.property.html string.quoted.single.html
+#                                             ^ html-template.ng
+#                                              ^^ html-template.ng meta.tag.structure.input.void.html punctuation.definition.tag.end.html
+><!--                      ^^^^ string.regexp.ts
+#^^^^ html-template.ng comment.block.html punctuation.definition.comment.begin.html
+#    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ html-template.ng comment.block.html
+>-->
+#^^^ html-template.ng comment.block.html punctuation.definition.comment.end.html
+><button (click)='save() // submit' [disabled]="busy()">Go</button>
+#^ html-template.ng meta.element.structure.html meta.tag.structure.button.start.html punctuation.definition.tag.begin.html
+# ^^^^^^ html-template.ng meta.element.structure.html meta.tag.structure.button.start.html meta.tag.structure.html entity.name.tag.html html-template.tag.html
+#       ^ html-template.ng meta.element.structure.html
+#        ^ html-template.ng meta.element.structure.html meta.ng-binding.event.html meta.ng-binding.event.html entity.other.attribute-name.html entity.other.ng-binding-name.event.html punctuation.definition.ng-binding-name.begin.html
+#         ^^^^^ html-template.ng meta.element.structure.html meta.ng-binding.event.html meta.ng-binding.event.html entity.other.attribute-name.html entity.other.ng-binding-name.event.html	entity.other.ng-binding-name.click.html html-template.ng.attributes.event-handler
+#              ^ html-template.ng meta.element.structure.html meta.ng-binding.event.html meta.ng-binding.event.html entity.other.attribute-name.html entity.other.ng-binding-name.event.html punctuation.definition.ng-binding-name.end.html
+#               ^ html-template.ng meta.element.structure.html meta.ng-binding.event.html meta.ng-binding.event.html punctuation.separator.key-value.html punctuation.separator.key-value.html-template.ng
+#                ^ html-template.ng meta.element.structure.html meta.ng-binding.event.html meta.ng-binding.event.html string.quoted.single.html
+#                 ^^^^ html-template.ng meta.element.structure.html meta.ng-binding.event.html entity.name.function.ts
+#                     ^ html-template.ng meta.element.structure.html meta.ng-binding.event.html meta.brace.round.ts
+#                      ^ html-template.ng meta.element.structure.html meta.ng-binding.event.html meta.brace.round.ts
+#                       ^ html-template.ng meta.element.structure.html meta.ng-binding.event.html
+#                        ^^ html-template.ng meta.element.structure.html meta.ng-binding.event.html comment.line.double-slash.ts punctuation.definition.comment.ts
+#                          ^^^^^^^ html-template.ng meta.element.structure.html meta.ng-binding.event.html comment.line.double-slash.ts
+#                                 ^ html-template.ng meta.element.structure.html meta.ng-binding.event.html meta.ng-binding.event.html string.quoted.single.html
+#                                  ^ html-template.ng meta.element.structure.html
+#                                   ^ html-template.ng meta.element.structure.html meta.ng-binding.property.html entity.other.attribute-name.html entity.other.ng-binding-name.property.html entity.other.ng-binding-name.binding.html punctuation.definition.ng-binding-name.begin.html
+#                                    ^^^^^^^^ html-template.ng meta.element.structure.html meta.ng-binding.property.html entity.other.attribute-name.html entity.other.ng-binding-name.property.html entity.other.ng-binding-name.binding.html entity.other.ng-binding-name.disabled.html html-template.ng.attributes.input-binding.first-level
+#                                            ^ html-template.ng meta.element.structure.html meta.ng-binding.property.html entity.other.attribute-name.html entity.other.ng-binding-name.property.html entity.other.ng-binding-name.binding.html punctuation.definition.ng-binding-name.end.html
+#                                             ^ html-template.ng meta.element.structure.html meta.ng-binding.property.html entity.other.attribute-name.html punctuation.separator.key-value.html punctuation.separator.key-value.html-template.ng
+#                                              ^ html-template.ng meta.element.structure.html meta.ng-binding.property.html entity.other.attribute-name.html string.quoted.double.html
+#                                               ^^^^ html-template.ng meta.element.structure.html entity.name.function.ts
+#                                                   ^ html-template.ng meta.element.structure.html meta.brace.round.ts
+#                                                    ^ html-template.ng meta.element.structure.html meta.brace.round.ts
+#                                                     ^ html-template.ng meta.element.structure.html meta.ng-binding.property.html string.quoted.double.html
+#                                                      ^ html-template.ng meta.element.structure.html meta.tag.structure.$2.end.html punctuation.definition.tag.end.html
+#                                                       ^^ html-template.ng
+#                                                         ^^ html-template.ng meta.element.structure.html meta.tag.structure.button.start.html punctuation.definition.tag.begin.html
+#                                                           ^^^^^^ html-template.ng meta.element.structure.html meta.tag.structure.button.start.html meta.tag.structure.html entity.name.tag.html html-template.tag.html
+#                                                                 ^ html-template.ng meta.element.structure.html meta.tag.structure.$2.end.html punctuation.definition.tag.end.html
+><!--                                           ^^^^ entity.name.function.ts
+#^^^^ html-template.ng comment.block.html punctuation.definition.comment.begin.html
+#    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ html-template.ng comment.block.html
+>-->
+#^^^ html-template.ng comment.block.html punctuation.definition.comment.end.html
+><p *ngIf = 'data$ | async as item' [title]='item.name'>Item</p>
+#^ html-template.ng meta.tag.structure.p.start.html punctuation.definition.tag.begin.html
+# ^ html-template.ng meta.tag.structure.p.start.html entity.name.tag.html html-template.tag.html
+#  ^ html-template.ng
+#   ^ html-template.ng meta.ng-binding.template.sugar.html entity.other.attribute-name.html html-template.ng.attributes.prefix.sugar
+#    ^^^^ html-template.ng meta.ng-binding.template.sugar.html entity.other.attribute-name.html html-template.ng.attributes.suffix.sugar
+#        ^ html-template.ng meta.ng-binding.template.sugar.html
+#         ^ html-template.ng meta.ng-binding.template.sugar.html punctuation.separator.key-value.html punctuation.separator.key-value.html-template.ng
+#          ^ html-template.ng meta.ng-binding.template.sugar.html
+#           ^ html-template.ng meta.ng-binding.template.sugar.html string.quoted.single.html
+#            ^^^^^ html-template.ng variable.other.property.ts
+#                 ^ html-template.ng
+#                  ^ html-template.ng keyword.operator.logical.ts html-template.ng.expression.operator.logical
+#                   ^ html-template.ng
+#                    ^^^^^ html-template.ng entity.name.function.pipe.ng
+#                         ^ html-template.ng
+#                          ^^ html-template.ng keyword.control.as.ts
+#                            ^ html-template.ng
+#                             ^^^^ html-template.ng entity.name.type.ts
+#                                 ^ html-template.ng meta.ng-binding.template.sugar.html string.quoted.single.html
+#                                  ^ html-template.ng
+#                                   ^ html-template.ng meta.ng-binding.property.html entity.other.attribute-name.html entity.other.ng-binding-name.property.html entity.other.ng-binding-name.binding.html punctuation.definition.ng-binding-name.begin.html
+#                                    ^^^^^ html-template.ng meta.ng-binding.property.html entity.other.attribute-name.html entity.other.ng-binding-name.property.html entity.other.ng-binding-name.binding.html entity.other.ng-binding-name.title.html html-template.ng.attributes.input-binding.first-level
+#                                         ^ html-template.ng meta.ng-binding.property.html entity.other.attribute-name.html entity.other.ng-binding-name.property.html entity.other.ng-binding-name.binding.html punctuation.definition.ng-binding-name.end.html
+#                                          ^ html-template.ng meta.ng-binding.property.html entity.other.attribute-name.html punctuation.separator.key-value.html punctuation.separator.key-value.html-template.ng
+#                                           ^ html-template.ng meta.ng-binding.property.html entity.other.attribute-name.html string.quoted.single.html
+#                                            ^^^^ html-template.ng variable.other.object.ts
+#                                                ^ html-template.ng keyword.operator.punctuation html-template.ng.expression.operator.navigator
+#                                                 ^^^^ html-template.ng variable.other.property.ts
+#                                                     ^ html-template.ng meta.ng-binding.property.html string.quoted.single.html
+#                                                      ^ html-template.ng meta.tag.structure.p.end.html punctuation.definition.tag.end.html
+#                                                       ^^^^ html-template.ng
+#                                                           ^^ html-template.ng meta.tag.structure.p.start.html punctuation.definition.tag.begin.html
+#                                                             ^ html-template.ng meta.tag.structure.p.start.html entity.name.tag.html html-template.tag.html
+#                                                              ^ html-template.ng meta.tag.structure.p.end.html punctuation.definition.tag.end.html
+><!--                                             ^^^^ variable.other.property.ts
+#^^^^ html-template.ng comment.block.html punctuation.definition.comment.begin.html
+#    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ html-template.ng comment.block.html
+>-->
+#^^^ html-template.ng comment.block.html punctuation.definition.comment.end.html
+>
 >ANGULAR CLASS AND STYLE BINDINGS
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ html-template.ng
 >

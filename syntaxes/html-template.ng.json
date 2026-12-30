@@ -436,8 +436,11 @@
         "4": {
           "name": "punctuation.separator.key-value.html punctuation.separator.key-value.html-template.ng"
         },
-        "5": {
+        "6": {
           "name": "string.quoted.double.html"
+        },
+        "7": {
+          "name": "string.quoted.single.html"
         }
       },
       "endCaptures": {
@@ -446,10 +449,13 @@
         },
         "1": {
           "name": "string.quoted.double.html"
+        },
+        "2": {
+          "name": "string.quoted.single.html"
         }
       },
-      "begin": "(ref\\-)\\b([\\w\\-\\_]+)([$]*)(=)(\")",
-      "end": "(\")",
+      "begin": "(ref\\-)\\b([\\w\\-\\_]+)([$]*)\\s*(=)\\s*((\")|('))",
+      "end": "(?=\\5)(?:(\")|('))",
       "patterns": [
         {
           "include": "#angular-expression"
@@ -590,7 +596,7 @@
           "name": "entity.other.ng-binding-name.property.html entity.other.ng-binding-name.two-way.html punctuation.definition.ng-binding-name.end.html"
         }
       },
-      "match": "(?<!\\()(\\[)(@)\\b([\\w\\-\\_]+)([$]*)(\\])(?!=)[\\s]?"
+      "match": "(?<!\\()(\\[)(@)\\b([\\w\\-\\_]+)([$]*)(\\])(?!\\s*=)[\\s]?"
     },
     "tag-double-way-non-standard": {
       "captures": {
@@ -618,8 +624,11 @@
         "7": {
           "name": "punctuation.separator.key-value.html punctuation.separator.key-value.html-template.ng"
         },
-        "8": {
+        "9": {
           "name": "string.quoted.double.html"
+        },
+        "10": {
+          "name": "string.quoted.single.html"
         }
       },
       "endCaptures": {
@@ -628,10 +637,13 @@
         },
         "1": {
           "name": "string.quoted.double.html"
+        },
+        "2": {
+          "name": "string.quoted.single.html"
         }
       },
-      "begin": "(?<!\\()(\\(\\[)(@)?([a-zA-Z0-9\\-_\\$]+)(?:[\\:\\.]([a-zA-Z0-9\\-_\\%]+))?(?:\\.([a-zA-Z0-9\\-_\\%]+))*(\\]\\))(=)(\")",
-      "end": "(\")",
+      "begin": "(?<!\\()(\\(\\[)(@)?([a-zA-Z0-9\\-_\\$]+)(?:[\\:\\.]([a-zA-Z0-9\\-_\\%]+))?(?:\\.([a-zA-Z0-9\\-_\\%]+))*(\\]\\))\\s*(=)\\s*((\")|('))",
+      "end": "(?=\\8)(?:(\")|('))",
       "patterns": [
         {
           "include": "#angular-expression"
@@ -664,8 +676,11 @@
         "7": {
           "name": "punctuation.separator.key-value.html punctuation.separator.key-value.html-template.ng"
         },
-        "8": {
+        "9": {
           "name": "string.quoted.double.html"
+        },
+        "10": {
+          "name": "string.quoted.single.html"
         }
       },
       "endCaptures": {
@@ -674,10 +689,13 @@
         },
         "1": {
           "name": "string.quoted.double.html"
+        },
+        "2": {
+          "name": "string.quoted.single.html"
         }
       },
-      "begin": "(?<!\\()(\\[\\()(@)?([a-zA-Z0-9\\-_\\$]+)(?:[\\:\\.]([a-zA-Z0-9\\-_\\%]+))?(?:\\.([a-zA-Z0-9\\-_\\%]+))*(\\)\\])(=)(\")",
-      "end": "(\")",
+      "begin": "(?<!\\()(\\[\\()(@)?([a-zA-Z0-9\\-_\\$]+)(?:[\\:\\.]([a-zA-Z0-9\\-_\\%]+))?(?:\\.([a-zA-Z0-9\\-_\\%]+))*(\\)\\])\\s*(=)\\s*((\")|('))",
+      "end": "(?=\\8)(?:(\")|('))",
       "patterns": [
         {
           "include": "#angular-expression"
@@ -711,24 +729,36 @@
         "7": {
           "name": "punctuation.separator.key-value.html punctuation.separator.key-value.html-template.ng"
         },
-        "8": {
+        "9": {
           "name": "string.quoted.double.html"
+        },
+        "10": {
+          "name": "string.quoted.single.html"
         }
       },
       "endCaptures": {
-        "0": {
+        "1": {
+          "name": "comment.line.double-slash.ts"
+        },
+        "2": {
+          "name": "punctuation.definition.comment.ts"
+        },
+        "3": {
           "name": "meta.ng-binding.event.html"
         },
-        "1": {
+        "4": {
           "name": "string.quoted.double.html"
+        },
+        "5": {
+          "name": "string.quoted.single.html"
         }
       },
-      "begin": "(?<!\\[)(\\()(@)?([a-zA-Z0-9\\-_\\$]*)(?:\\.([a-zA-Z0-9\\-_\\%]+))?(?:\\.([a-zA-Z0-9\\-_\\%]+))*(\\))(=)(\")",
-      "end": "(\")",
+      "begin": "(?<!\\[)(\\()(@)?([a-zA-Z0-9\\-_\\$]*)(?:\\.([a-zA-Z0-9\\-_\\%]+))?(?:\\.([a-zA-Z0-9\\-_\\%]+))*(\\))\\s*(=)\\s*((\")|('))",
+      "end": "((//)[^\\8\\r\\n]*)?(?=\\8)((\")|('))",
       "patterns": [
         {
           "name": "comment.line.double-slash.ts",
-          "match": "(//)[^\"\\r\\n]*",
+          "match": "(//)[^\\r\\n]*",
           "captures": {
             "1": {
               "name": "punctuation.definition.comment.ts"
@@ -766,8 +796,11 @@
         "7": {
           "name": "punctuation.separator.key-value.html punctuation.separator.key-value.html-template.ng"
         },
-        "8": {
+        "9": {
           "name": "string.quoted.double.html"
+        },
+        "10": {
+          "name": "string.quoted.single.html"
         }
       },
       "endCaptures": {
@@ -776,10 +809,13 @@
         },
         "1": {
           "name": "string.quoted.double.html"
+        },
+        "2": {
+          "name": "string.quoted.single.html"
         }
       },
-      "begin": "(?<!\\()(\\[)(@)?([a-zA-Z0-9\\-_\\$]*)(?:\\.((?<=\\[class\\.)[^\\s\"'=<>]+(?=\\])|[a-zA-Z0-9\\-_\\%\\:]+))?(?:\\.([a-zA-Z0-9\\-_\\%\\:]+))*(\\])(=)(\")",
-      "end": "(\")",
+      "begin": "(?<!\\()(\\[)(@)?([a-zA-Z0-9\\-_\\$]*)(?:\\.((?<=\\[class\\.)[^\\s\"'=<>]+(?=\\])|[a-zA-Z0-9\\-_\\%\\:]+))?(?:\\.([a-zA-Z0-9\\-_\\%\\:]+))*(\\])\\s*(=)\\s*((\")|('))",
+      "end": "(?=\\8)(?:(\")|('))",
       "patterns": [
         {
           "include": "#angular-expression"
@@ -803,8 +839,11 @@
         "4": {
           "name": "punctuation.separator.key-value.html punctuation.separator.key-value.html-template.ng"
         },
-        "5": {
+        "6": {
           "name": "string.quoted.double.html"
+        },
+        "7": {
+          "name": "string.quoted.single.html"
         }
       },
       "endCaptures": {
@@ -813,10 +852,13 @@
         },
         "1": {
           "name": "string.quoted.double.html"
+        },
+        "2": {
+          "name": "string.quoted.single.html"
         }
       },
-      "begin": "(\\*)\\b([\\w\\-\\_]+)([$]*)(=)(\")",
-      "end": "(\")",
+      "begin": "(\\*)\\b([\\w\\-\\_]+)([$]*)\\s*(=)\\s*((\")|('))",
+      "end": "(?=\\5)(?:(\")|('))",
       "patterns": [
         {
           "include": "#angular-expression"
@@ -840,8 +882,11 @@
         "4": {
           "name": "punctuation.separator.key-value.html punctuation.separator.key-value.html-template.ng"
         },
-        "5": {
+        "6": {
           "name": "string.quoted.double.html"
+        },
+        "7": {
+          "name": "string.quoted.single.html"
         }
       },
       "endCaptures": {
@@ -850,10 +895,13 @@
         },
         "1": {
           "name": "string.quoted.double.html"
+        },
+        "2": {
+          "name": "string.quoted.single.html"
         }
       },
-      "begin": "(let\\-)\\b([\\w\\-\\_]+)([$]*)(=)(\")",
-      "end": "(\")",
+      "begin": "(let\\-)\\b([\\w\\-\\_]+)([$]*)\\s*(=)\\s*((\")|('))",
+      "end": "(?=\\5)(?:(\")|('))",
       "patterns": [
         {
           "include": "#angular-expression"
@@ -877,8 +925,11 @@
         "4": {
           "name": "punctuation.separator.key-value.html punctuation.separator.key-value.html-template.ng"
         },
-        "5": {
+        "6": {
           "name": "string.quoted.double.html"
+        },
+        "7": {
+          "name": "string.quoted.single.html"
         }
       },
       "endCaptures": {
@@ -887,10 +938,13 @@
         },
         "1": {
           "name": "string.quoted.double.html"
+        },
+        "2": {
+          "name": "string.quoted.single.html"
         }
       },
-      "begin": "(#)\\b([\\w\\-\\_]+)([$]*)(=)(\")",
-      "end": "(\")",
+      "begin": "(#)\\b([\\w\\-\\_]+)([$]*)\\s*(=)\\s*((\")|('))",
+      "end": "(?=\\5)(?:(\")|('))",
       "patterns": [
         {
           "include": "#angular-expression"
@@ -3302,7 +3356,7 @@
               "name": "keyword.control.as.ts"
             }
           },
-          "end": "(?=$|\"|[;,:\\|})\\]])",
+          "end": "(?=$|[\"';,:\\|})\\]])",
           "patterns": [
             {
               "include": "#type"
@@ -3310,7 +3364,7 @@
           ]
         },
         {
-          "match": "(?x) (?<= [\\w$)\\]}'`] | [^=]\" | \\+\\+ | -- | [\\w$)\\]]! ) \\s* (?: (/=) | (/)(?![/*]) )",
+          "match": "(?x) (?!\\G(?<=[\"'])) (?<= [\\w$)\\]}\"'`] | \\+\\+ | -- | [\\w$)\\]]! ) \\s* (?: (/=) | (/)(?![/*]) )",
           "captures": {
             "1": {
               "name": "keyword.operator.assignment.compound.ts html-template.ng.expression.operator.compound"
@@ -3821,7 +3875,7 @@
     },
     "ternary-expression": {
       "begin": "(?=\\?(?![?.]))",
-      "end": "(?=$|\"|[;,})\\]])",
+      "end": "(?=$|[\"';,})\\]])",
       "patterns": [
         {
           "include": "#ternary-operator"

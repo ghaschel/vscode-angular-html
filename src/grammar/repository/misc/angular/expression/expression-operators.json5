@@ -59,7 +59,7 @@
               name: 'keyword.control.as.ts',
             },
           },
-          end: '(?=$|"|[;,:\\|})\\]])',
+          end: '(?=$|["\';,:\\|})\\]])',
           patterns: [
             {
               include: '#type',
@@ -67,9 +67,9 @@
           ],
         },
         // After a value, a slash is division even if another slash follows.
-        // Match before whitespace, and leave opening binding quotes (=") for regex literals.
+        // At the start of a binding, the preceding quote is HTML and a regex can follow.
         {
-          match: '(?x) (?<= [\\w$)\\]}\'`] | [^=]" | \\+\\+ | -- | [\\w$)\\]]! ) \\s* (?: (/=) | (/)(?![/*]) )',
+          match: '(?x) (?!\\G(?<=["\'])) (?<= [\\w$)\\]}"\'`] | \\+\\+ | -- | [\\w$)\\]]! ) \\s* (?: (/=) | (/)(?![/*]) )',
           captures: {
             '1': {
               name: 'keyword.operator.assignment.compound.ts html-template.ng.expression.operator.compound',

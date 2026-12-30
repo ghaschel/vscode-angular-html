@@ -26,8 +26,11 @@
         '7': {
           name: 'punctuation.separator.key-value.html punctuation.separator.key-value.html-template.ng',
         },
-        '8': {
+        '9': {
           name: 'string.quoted.double.html',
+        },
+        '10': {
+          name: 'string.quoted.single.html',
         },
       },
       endCaptures: {
@@ -37,11 +40,14 @@
         '1': {
           name: 'string.quoted.double.html',
         },
+        '2': {
+          name: 'string.quoted.single.html',
+        },
       },
       // After [class. the whole suffix is one class name, including dots, slashes and bracketed values.
       // Other bindings still split on dots, e.g. [style.width.px].
-      begin: '(?<!\\()(\\[)(@)?([a-zA-Z0-9\\-_\\$]*)(?:\\.((?<=\\[class\\.)[^\\s"\'=<>]+(?=\\])|[a-zA-Z0-9\\-_\\%\\:]+))?(?:\\.([a-zA-Z0-9\\-_\\%\\:]+))*(\\])(=)(")',
-      end: '(")',
+      begin: '(?<!\\()(\\[)(@)?([a-zA-Z0-9\\-_\\$]*)(?:\\.((?<=\\[class\\.)[^\\s"\'=<>]+(?=\\])|[a-zA-Z0-9\\-_\\%\\:]+))?(?:\\.([a-zA-Z0-9\\-_\\%\\:]+))*(\\])\\s*(=)\\s*((")|(\'))',
+      end: '(?=\\8)(?:(")|(\'))',
       patterns: [
         {
           include: '#angular-expression',

@@ -545,6 +545,37 @@ ANGULAR DEFERRED LOADING AND HYDRATION
 <!--                                    ^^^^^^^^ ^^^^         ^^^^^^^ ^^^^^ html-template.ng.control-flow.keyword
 -->
 
+ANGULAR BINDING QUOTES AND WHITESPACE
+
+<input [(ngModel)]='profile.name' />
+<!--     ^^^^^^^ meta.ng-binding.two-way.html html-template.ng.attributes.input-binding.first-level
+-->
+<input [formField]='profile.email' />
+<!--                        ^^^^^ variable.other.property.ts
+-->
+<button (click)='n++' [disabled]='busy()'>Save</button>
+<!--              ^^ keyword.operator.increment.ts
+-->
+<input [value] = "name()" />
+<!--              ^^^^ entity.name.function.ts
+-->
+<button (click) = "save()">Go</button>
+<!--               ^^^^ entity.name.function.ts
+-->
+
+<input [value] = 'user.name ?? "Guest"' />
+<!--                            ^^^^^ string.quoted.double.ts
+-->
+<input [disabled] = '/red|blue/i.test(color)' />
+<!--                      ^^^^ string.regexp.ts
+-->
+<button (click)='save() // submit' [disabled]="busy()">Go</button>
+<!--                                           ^^^^ entity.name.function.ts
+-->
+<p *ngIf = 'data$ | async as item' [title]='item.name'>Item</p>
+<!--                                             ^^^^ variable.other.property.ts
+-->
+
 ANGULAR CLASS AND STYLE BINDINGS
 
 <input [class.w-1/2]="half" [class.h-[12px]]="small" />

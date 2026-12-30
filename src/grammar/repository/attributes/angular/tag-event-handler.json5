@@ -27,24 +27,38 @@
         '7': {
           name: 'punctuation.separator.key-value.html punctuation.separator.key-value.html-template.ng',
         },
-        '8': {
+        '9': {
           name: 'string.quoted.double.html',
+        },
+        '10': {
+          name: 'string.quoted.single.html',
         },
       },
       endCaptures: {
-        '0': {
+        '1': {
+          name: 'comment.line.double-slash.ts',
+        },
+        '2': {
+          name: 'punctuation.definition.comment.ts',
+        },
+        '3': {
           name: 'meta.ng-binding.event.html',
         },
-        '1': {
+        '4': {
           name: 'string.quoted.double.html',
         },
+        '5': {
+          name: 'string.quoted.single.html',
+        },
       },
-      begin: '(?<!\\[)(\\()(@)?([a-zA-Z0-9\\-_\\$]*)(?:\\.([a-zA-Z0-9\\-_\\%]+))?(?:\\.([a-zA-Z0-9\\-_\\%]+))*(\\))(=)(")',
-      end: '(")',
+      begin: '(?<!\\[)(\\()(@)?([a-zA-Z0-9\\-_\\$]*)(?:\\.([a-zA-Z0-9\\-_\\%]+))?(?:\\.([a-zA-Z0-9\\-_\\%]+))*(\\))\\s*(=)\\s*((")|(\'))',
+      // A trailing // comment ends at the same quote that opened the event binding.
+      end: '((//)[^\\8\\r\\n]*)?(?=\\8)((")|(\'))',
       patterns: [
         {
+          // A comment on an earlier line ends at the newline.
           name: 'comment.line.double-slash.ts',
-          match: '(//)[^"\\r\\n]*',
+          match: '(//)[^\\r\\n]*',
           captures: {
             '1': { name: 'punctuation.definition.comment.ts' },
           },

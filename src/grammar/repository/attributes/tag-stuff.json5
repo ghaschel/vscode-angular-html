@@ -15,6 +15,7 @@
         { include: '#tag-sugar-attributes' },
         { include: '#tag-boolean-sugar-attributes' },
         { include: '#tag-annimation-trigger' },
+        { include: '#tag-animation-attribute' },
         { include: '#tag-template-variable' },
         { include: '#tag-boolean-template-variable' },
         { include: '#tag-alt-template-variable' },

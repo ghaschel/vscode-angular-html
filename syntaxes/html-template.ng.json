@@ -251,6 +251,9 @@
           "include": "#tag-annimation-trigger"
         },
         {
+          "include": "#tag-animation-attribute"
+        },
+        {
           "include": "#tag-template-variable"
         },
         {
@@ -461,6 +464,23 @@
           "include": "#angular-expression"
         }
       ]
+    },
+    "tag-animation-attribute": {
+      "match": "(?<!\\S)(animate)\\.(enter|leave)\\s*(=)",
+      "captures": {
+        "0": {
+          "name": "meta.ng-animation-trigger.property.html"
+        },
+        "1": {
+          "name": "entity.other.attribute-name.html html-template.ng.attributes.animationtrigger.prefix"
+        },
+        "2": {
+          "name": "entity.other.attribute-name.html html-template.ng.attributes.animationtrigger.variable"
+        },
+        "3": {
+          "name": "punctuation.separator.key-value.html punctuation.separator.key-value.html-template.ng"
+        }
+      }
     },
     "tag-annimation-trigger": {
       "captures": {

@@ -1,0 +1,14 @@
+{
+  repository: {
+    'tag-animation-attribute': {
+      // Static animation values are class names. Leave them to the HTML string rules.
+      match: '(?<!\\S)(animate)\\.(enter|leave)\\s*(=)',
+      captures: {
+        '0': { name: 'meta.ng-animation-trigger.property.html' },
+        '1': { name: 'entity.other.attribute-name.html html-template.ng.attributes.animationtrigger.prefix' },
+        '2': { name: 'entity.other.attribute-name.html html-template.ng.attributes.animationtrigger.variable' },
+        '3': { name: 'punctuation.separator.key-value.html punctuation.separator.key-value.html-template.ng' },
+      },
+    },
+  },
+}

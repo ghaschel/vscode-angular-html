@@ -576,6 +576,24 @@ ANGULAR BINDING QUOTES AND WHITESPACE
 <!--                                             ^^^^ variable.other.property.ts
 -->
 
+ANGULAR ANIMATION ATTRIBUTES
+
+<div animate.enter="fade-in" animate.leave="fade-out"></div>
+<!--         ^^^^^                   ^^^^^ html-template.ng.attributes.animationtrigger.variable
+-->
+<div animate.enter = 'fade-in slide-in'></div>
+<!-- ^^^^^^^ html-template.ng.attributes.animationtrigger.prefix
+-->
+<div animate.enter="fade" [animate.leave]="classes()" (animate.enter)="run($event)"></div>
+<!--                                       ^^^^^^^                     ^^^ entity.name.function.ts
+-->
+<div animate.leave="fade-{{state()}}"></div>
+<!--                       ^^^^^ entity.name.function.ts
+-->
+<div animate.entering="fade"></div>
+<!-- ^^^^^^^ html-template.ng.attributes.generic
+-->
+
 ANGULAR CLASS AND STYLE BINDINGS
 
 <input [class.w-1/2]="half" [class.h-[12px]]="small" />

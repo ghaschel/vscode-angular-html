@@ -38,7 +38,9 @@
           name: 'string.quoted.double.html',
         },
       },
-      begin: '(?<!\\()(\\[)(@)?([a-zA-Z0-9\\-_\\$]*)(?:\\.([a-zA-Z0-9\\-_\\%\\:]+))?(?:\\.([a-zA-Z0-9\\-_\\%\\:]+))*(\\])(=)(")',
+      // After [class. the whole suffix is one class name, including dots, slashes and bracketed values.
+      // Other bindings still split on dots, e.g. [style.width.px].
+      begin: '(?<!\\()(\\[)(@)?([a-zA-Z0-9\\-_\\$]*)(?:\\.((?<=\\[class\\.)[^\\s"\'=<>]+(?=\\])|[a-zA-Z0-9\\-_\\%\\:]+))?(?:\\.([a-zA-Z0-9\\-_\\%\\:]+))*(\\])(=)(")',
       end: '(")',
       patterns: [
         {

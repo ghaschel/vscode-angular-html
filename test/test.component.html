@@ -519,6 +519,26 @@ ANGULAR DEFERRED LOADING AND HYDRATION
 <!--                                    ^^^^^^^^ ^^^^         ^^^^^^^ ^^^^^ html-template.ng.control-flow.keyword
 -->
 
+ANGULAR CLASS AND STYLE BINDINGS
+
+<input [class.w-1/2]="half" [class.h-[12px]]="small" />
+<!--          ^^^^^                ^^^^^^^^ html-template.ng.attributes.input-binding.second-level
+-->
+<input [class.md:hover:text-red-500/75]="active" />
+<!--          ^^^^^^^^^^^^^^^^^^^^^^^^ html-template.ng.attributes.input-binding.second-level
+-->
+<div [class.p-0.5]="small" [class.text-sm]="ok"></div>
+<!--        ^^^^^                 ^^^^^^^ html-template.ng.attributes.input-binding.second-level
+-->
+<div [class.w-[4px]]="isSmall()"></div>
+<!--                  ^^^^^^^ entity.name.function.ts
+-->
+
+<div [class.p-1.5]="active" [style.width.px]="width"></div>
+<!--                                     ^^ html-template.ng.attributes.input-binding.third-level
+-->
+<p [style.--accent]="color()" [aria-label]="name"></p>
+
 ANGULAR CONTROL FLOW
 
 @if (

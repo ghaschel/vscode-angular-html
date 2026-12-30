@@ -1,7 +1,7 @@
 {
   repository: {
     'operator-navigator': {
-      match: '\\?\\.|\\!\\.|\\.|\\,|\\;|\\?|\\!|\\:',
+      match: '\\?\\.|\\!\\.|\\.(?![0-9])|\\,|\\;|\\?(?!\\?)|\\!(?!=)|\\:',
       name: 'keyword.operator.punctuation html-template.ng.expression.operator.navigator',
     },
   },

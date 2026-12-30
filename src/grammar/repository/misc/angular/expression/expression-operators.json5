@@ -84,7 +84,7 @@
         },
         {
           name: 'keyword.operator.assignment.compound.ts html-template.ng.expression.operator.compound',
-          match: '\\*=|/=|%=|\\+=|\\-=',
+          match: '\\*\\*=|&&=|\\|\\|=|\\?\\?=|\\*=|/=|%=|\\+=|\\-=',
         },
         {
           name: 'keyword.operator.assignment.compound.bitwise.ts html-template.ng.expression.operator.compound',
@@ -104,7 +104,7 @@
         },
         {
           name: 'keyword.operator.logical.ts html-template.ng.expression.operator.logical',
-          match: '\\!|&&|\\|\\|',
+          match: '\\!|&&|\\|\\||\\?\\?',
         },
         {
           name: 'keyword.operator.bitwise.ts html-template.ng.expression.operator.bitwise',
@@ -124,7 +124,7 @@
         },
         {
           name: 'keyword.operator.arithmetic.ts html-template.ng.expression.operator.arithmetic',
-          match: '%|\\*|/|-|\\+',
+          match: '\\*\\*|%|\\*|/|-|\\+',
         },
       ],
     },

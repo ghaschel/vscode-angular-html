@@ -325,6 +325,32 @@ ANGULAR INTERPOLATIONS
 {{ `hello ${a() + `${test?.asdf()}`} me * 6` }}
 {{ 'hello' + a() + 'me * 6' }}
 
+ANGULAR OPERATORS AND NUMERIC SEPARATORS
+
+{{ total ** 2 }}
+<!--     ^^ keyword.operator.arithmetic.ts html-template.ng.expression.operator.arithmetic
+-->
+{{ a?.b ?? other }}
+<!--    ^^ keyword.operator.logical.ts html-template.ng.expression.operator.logical
+-->
+{{ a !== b && c != d && e === f }}
+<!-- ^^^        ^^        ^^^ keyword.operator.comparison.ts html-template.ng.expression.operator.comparison
+-->
+
+<button (click)="n **= 2; flag &&= test; valid ||= active; value ??= other; x += 1">Go</button>
+<!--               ^^^         ^^^             ^^^               ^^^          ^^ keyword.operator.assignment.compound.ts html-template.ng.expression.operator.compound
+-->
+<button (click)="save(count++ / divisor)">Go</button>
+<!--                          ^ keyword.operator.arithmetic.ts
+-->
+
+{{ 1_000 + 100_000.25 }}
+<!--^^^^   ^^^^^^^^^^ constant.numeric.decimal.ts
+-->
+<input [value]="amount ?? .5_25e-1_0" />
+<!--                      ^^^^^^^^^^ constant.numeric.decimal.ts
+-->
+
 ANGULAR REGEX LITERALS
 
 {{ /^[A-Z]+\d{2}$/i.test(code) }}

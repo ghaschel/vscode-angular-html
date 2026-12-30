@@ -3190,7 +3190,7 @@
         },
         {
           "name": "keyword.operator.assignment.compound.ts html-template.ng.expression.operator.compound",
-          "match": "\\*=|/=|%=|\\+=|\\-="
+          "match": "\\*\\*=|&&=|\\|\\|=|\\?\\?=|\\*=|/=|%=|\\+=|\\-="
         },
         {
           "name": "keyword.operator.assignment.compound.bitwise.ts html-template.ng.expression.operator.compound",
@@ -3210,7 +3210,7 @@
         },
         {
           "name": "keyword.operator.logical.ts html-template.ng.expression.operator.logical",
-          "match": "\\!|&&|\\|\\|"
+          "match": "\\!|&&|\\|\\||\\?\\?"
         },
         {
           "name": "keyword.operator.bitwise.ts html-template.ng.expression.operator.bitwise",
@@ -3230,7 +3230,7 @@
         },
         {
           "name": "keyword.operator.arithmetic.ts html-template.ng.expression.operator.arithmetic",
-          "match": "%|\\*|/|-|\\+"
+          "match": "\\*\\*|%|\\*|/|-|\\+"
         }
       ]
     },
@@ -3401,18 +3401,18 @@
       "patterns": [
         {
           "name": "constant.numeric.hex.ts",
-          "match": "\\b(?<!\\$)0(x|X)[0-9a-fA-F]+\\b(?!\\$)"
+          "match": "\\b(?<!\\$)0[xX][0-9a-fA-F](?:_?[0-9a-fA-F])*\\b(?!\\$)"
         },
         {
           "name": "constant.numeric.binary.ts",
-          "match": "\\b(?<!\\$)0(b|B)[01]+\\b(?!\\$)"
+          "match": "\\b(?<!\\$)0[bB][01](?:_?[01])*\\b(?!\\$)"
         },
         {
           "name": "constant.numeric.octal.ts",
-          "match": "\\b(?<!\\$)0(o|O)?[0-7]+\\b(?!\\$)"
+          "match": "\\b(?<!\\$)0[oO]?[0-7](?:_?[0-7])*\\b(?!\\$)"
         },
         {
-          "match": "(?x)\n(?<!\\$)(?:\n  (?:\\b[0-9]+(\\.)[0-9]+[eE][+-]?[0-9]+\\b)| # 1.1E+3\n  (?:\\b[0-9]+(\\.)[eE][+-]?[0-9]+\\b)|       # 1.E+3\n  (?:\\B(\\.)[0-9]+[eE][+-]?[0-9]+\\b)|       # .1E+3\n  (?:\\b[0-9]+[eE][+-]?[0-9]+\\b)|            # 1E+3\n  (?:\\b[0-9]+(\\.)[0-9]+\\b)|                # 1.1\n  (?:\\b[0-9]+(\\.)\\B)|                      # 1.\n  (?:\\B(\\.)[0-9]+\\b)|                      # .1\n  (?:\\b[0-9]+\\b(?!\\.))                     # 1\n)(?!\\$)",
+          "match": "(?x) (?<![\\w$]) (?: [0-9](?:_?[0-9])* (?: (\\.) (?:[0-9](?:_?[0-9])*)? )? | (\\.) [0-9](?:_?[0-9])* ) (?: [eE][+-]? [0-9](?:_?[0-9])* )? (?![\\w$])",
           "captures": {
             "0": {
               "name": "constant.numeric.decimal.ts"
@@ -3421,18 +3421,6 @@
               "name": "meta.delimiter.decimal.period.ts"
             },
             "2": {
-              "name": "meta.delimiter.decimal.period.ts"
-            },
-            "3": {
-              "name": "meta.delimiter.decimal.period.ts"
-            },
-            "4": {
-              "name": "meta.delimiter.decimal.period.ts"
-            },
-            "5": {
-              "name": "meta.delimiter.decimal.period.ts"
-            },
-            "6": {
               "name": "meta.delimiter.decimal.period.ts"
             }
           }
@@ -3565,7 +3553,7 @@
       ]
     },
     "operator-navigator": {
-      "match": "\\?\\.|\\!\\.|\\.|\\,|\\;|\\?|\\!|\\:",
+      "match": "\\?\\.|\\!\\.|\\.(?![0-9])|\\,|\\;|\\?(?!\\?)|\\!(?!=)|\\:",
       "name": "keyword.operator.punctuation html-template.ng.expression.operator.navigator"
     },
     "parameter-name": {
@@ -3697,7 +3685,7 @@
       "match": "\\\\(x\\h{2}|[0-2][0-7]{0,2}|3[0-6][0-7]?|37[0-7]?|[4-7][0-7]?|.|$)"
     },
     "ternary-expression": {
-      "begin": "(?=\\?)(?!\\?\\.)",
+      "begin": "(?=\\?(?![?.]))",
       "end": "(?=$|\"|[;,})\\]])",
       "patterns": [
         {
@@ -4085,7 +4073,7 @@
           },
           "patterns": [
             {
-              "match": "\\?\\.|\\!\\.|\\.|\\!|\\?|\\:",
+              "match": "\\?\\.|\\!\\.|\\.(?![0-9])|\\!(?!=)|\\?(?!\\?)|\\:",
               "name": "keyword.operator.navigation html-template.ng.expression.operator.navigator"
             },
             {

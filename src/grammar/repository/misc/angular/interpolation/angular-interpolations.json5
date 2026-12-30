@@ -13,7 +13,7 @@
           },
           patterns: [
             {
-              match: '\\?\\.|\\!\\.|\\.|\\!|\\?|\\:',
+              match: '\\?\\.|\\!\\.|\\.(?![0-9])|\\!(?!=)|\\?(?!\\?)|\\:',
               name: 'keyword.operator.navigation html-template.ng.expression.operator.navigator',
             },
             {

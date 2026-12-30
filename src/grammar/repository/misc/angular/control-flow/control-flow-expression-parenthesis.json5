@@ -24,6 +24,8 @@
       patterns: [
         // Dispatch on the block name before consuming the opening parenthesis.
         { include: '#content-parameters' },
+        { include: '#defer-parameters' },
+        { include: '#defer-timing-parameters' },
         { include: '#error-parameters' },
         {
           match: '\\G\\s*(\\()',
@@ -37,7 +39,7 @@
         },
         // Consume the space after a clause keyword so a leading regex isn't read as division.
         {
-          match: '(?<=\\bwhen|\\btrack|\\bof)\\s+(?=/)',
+          match: '(?<=\\btrack|\\bof)\\s+(?=/)',
         },
         {
           include: '#angular-expression',

@@ -1,0 +1,26 @@
+{
+  repository: {
+    'defer-timing-parameters': {
+      begin: '\\G(?<=@loading|@placeholder)\\s*(\\()',
+      beginCaptures: {
+        '1': { name: 'meta.brace.round.ts' },
+      },
+      end: '(?=\\))',
+      patterns: [
+        {
+          match: '\\b(after|minimum)\\b',
+          name: 'keyword.control.$1.ts html-template.ng.control-flow.keyword',
+        },
+        { include: '#defer-time' },
+        { include: '#punctuation-semicolon' },
+      ],
+    },
+    'defer-time': {
+      match: '(?<![\\w$.])(\\d+(?:\\.\\d*)?)(ms|s)?(?![\\w$.])',
+      captures: {
+        '1': { name: 'constant.numeric.decimal.ts' },
+        '2': { name: 'keyword.other.unit.time.ng' },
+      },
+    },
+  },
+}

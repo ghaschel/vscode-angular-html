@@ -491,6 +491,34 @@ ANGULAR CONTENT AND ERROR BOUNDARIES
 <!--                                  ^^^^^^ variable.language.reset.ng
 -->
 
+ANGULAR DEFERRED LOADING AND HYDRATION
+
+@defer (name details; on idle) { <widget /> }
+<!--         ^^^^^^^ entity.name.section.ng
+-->
+@defer (on viewport({rootMargin: '100px', scrollMargin: '50px', threshold: 0.5}); prefetch on idle(500); hydrate on interaction) {
+<!--       ^^^^^^^^                                                                           ^^^^                  ^^^^^^^^^^^ support.function.trigger.ng
+-->
+  <widget />
+} @placeholder (minimum 0.5s) { <div></div> }
+<!--                    ^^^ constant.numeric.decimal.ts
+-->
+
+@defer (on interaction; hydrate when isReady()) { <app-list /> } @placeholder { <button>Load</button> }
+<!--                    ^^^^^^^ ^^^^ html-template.ng.control-flow.keyword
+-->
+@defer (when online; prefetch when ready; hydrate never) { <widget /> }
+<!--         ^^^^^^                ^^^^^ variable.other.property.ts
+-->
+@loading (after 100ms; minimum 1s) { Wait }
+<!--               ^^           ^ keyword.other.unit.time.ng
+-->
+
+<button #target>Show</button>
+@defer (on timer(500ms), hover(target); prefetch when online; hydrate never) { <widget /> }
+<!--                                    ^^^^^^^^ ^^^^         ^^^^^^^ ^^^^^ html-template.ng.control-flow.keyword
+-->
+
 ANGULAR CONTROL FLOW
 
 @if (

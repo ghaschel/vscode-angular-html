@@ -1,0 +1,67 @@
+{
+  repository: {
+    'defer-parameters': {
+      begin: '\\G(?<=@defer)\\s*(\\()',
+      beginCaptures: {
+        '1': { name: 'meta.brace.round.ts' },
+      },
+      end: '(?=\\))',
+      patterns: [
+        {
+          match: '\\b(prefetch|hydrate|never)\\b',
+          name: 'keyword.control.$1.ts html-template.ng.control-flow.keyword',
+        },
+        {
+          begin: '\\b(name)\\s+',
+          beginCaptures: {
+            '1': { name: 'keyword.control.name.ts html-template.ng.control-flow.keyword' },
+          },
+          end: '(?=[;)])',
+          patterns: [
+            { name: 'entity.name.section.ng', match: '[_$[:alpha:]][_$[:alnum:]]*' },
+          ],
+        },
+        {
+          // Leave identifiers such as "online" and "idle" to the condition expression.
+          begin: '\\b(when)\\s+',
+          beginCaptures: {
+            '1': { name: 'keyword.control.when.ts html-template.ng.control-flow.keyword' },
+          },
+          end: '(?=[;)])',
+          patterns: [
+            { include: '#angular-expression' },
+          ],
+        },
+        {
+          begin: '\\b(on)\\s+',
+          beginCaptures: {
+            '1': { name: 'keyword.control.on.ts html-template.ng.control-flow.keyword' },
+          },
+          end: '(?=[;)])',
+          patterns: [
+            {
+              name: 'support.function.trigger.ng',
+              match: '\\b(?:idle|timer|immediate|interaction|hover|viewport)\\b',
+            },
+            {
+              begin: '\\(',
+              beginCaptures: {
+                '0': { name: 'meta.brace.round.ts' },
+              },
+              end: '\\)',
+              endCaptures: {
+                '0': { name: 'meta.brace.round.ts' },
+              },
+              patterns: [
+                { include: '#defer-time' },
+                { include: '#angular-expression' },
+              ],
+            },
+            { include: '#punctuation-comma' },
+          ],
+        },
+        { include: '#punctuation-semicolon' },
+      ],
+    },
+  },
+}

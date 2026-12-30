@@ -2732,7 +2732,7 @@
     },
     "control-flow-expression-no-parenthesis": {
       "name": "control-flow.ng",
-      "begin": "((@)([a-zA-Z]+))\\s*(?!\\()",
+      "begin": "((@)([a-zA-Z]+))(?:(?<=@defer)\\s+(on\\s+))?\\s*(?!\\()",
       "beginCaptures": {
         "2": {
           "name": "entity.other.html.ng.control-flow meta.ng-control-flow.prefix.html html-template.ng.control-flow.prefix"
@@ -2741,7 +2741,7 @@
           "name": "entity.other.html.ng.control-flow meta.ng-control-flow.prefix.html html-template.ng.control-flow.keyword"
         },
         "4": {
-          "name": "meta.brace.round.ts"
+          "name": "keyword.control.on.ts"
         }
       },
       "end": "(\\s*\\{|;)",
@@ -2752,12 +2752,7 @@
       },
       "patterns": [
         {
-          "name": "keyword.control.on.ts",
-          "match": "\\s*(on)\\s*"
-        },
-        {
-          "name": "entity.other.html.ng.control-flow meta.ng-control-flow.prefix.html html-template.ng.control-flow.keyword",
-          "match": "\\s*(if)\\s*"
+          "include": "#else-if-parameters"
         },
         {
           "include": "#angular-expression"
@@ -2801,19 +2796,18 @@
           "include": "#error-parameters"
         },
         {
+          "include": "#if-parameters"
+        },
+        {
+          "include": "#for-parameters"
+        },
+        {
           "match": "\\G\\s*(\\()",
           "captures": {
             "1": {
               "name": "meta.brace.round.ts"
             }
           }
-        },
-        {
-          "name": "keyword.control.on.ts",
-          "match": "\\s*(on)\\s*"
-        },
-        {
-          "match": "(?<=\\btrack|\\bof)\\s+(?=/)"
         },
         {
           "include": "#angular-expression"
@@ -3012,6 +3006,147 @@
         },
         {
           "include": "#punctuation-semicolon"
+        }
+      ]
+    },
+    "for-parameters": {
+      "begin": "\\G(?<=@for)\\s*(\\()",
+      "beginCaptures": {
+        "1": {
+          "name": "meta.brace.round.ts"
+        }
+      },
+      "end": "(?=\\))",
+      "patterns": [
+        {
+          "begin": "(?:([_$[:alpha:]][_$[:alnum:]]*)\\s+)?(of)\\s+",
+          "beginCaptures": {
+            "1": {
+              "name": "variable.parameter.ts"
+            },
+            "2": {
+              "name": "keyword.operator.expression.of.ts"
+            }
+          },
+          "end": "(?=[;)])",
+          "patterns": [
+            {
+              "include": "#angular-expression"
+            }
+          ]
+        },
+        {
+          "name": "variable.parameter.ts",
+          "match": "[_$[:alpha:]][_$[:alnum:]]*"
+        },
+        {
+          "begin": ";",
+          "beginCaptures": {
+            "0": {
+              "name": "punctuation.terminator.statement.ts"
+            }
+          },
+          "end": "(?=[;)])",
+          "patterns": [
+            {
+              "name": "meta.ng.control-flow.track",
+              "begin": "(?:\\G|^)\\s*(track)\\s+",
+              "beginCaptures": {
+                "1": {
+                  "name": "keyword.control.track.ts html-template.ng.control-flow.keyword"
+                }
+              },
+              "end": "(?=[;)])",
+              "patterns": [
+                {
+                  "include": "#angular-expression"
+                }
+              ]
+            },
+            {
+              "name": "storage.type.ts",
+              "match": "let(?=\\s)"
+            },
+            {
+              "name": "variable.parameter.ts",
+              "match": "[_$[:alpha:]][_$[:alnum:]]*(?=\\s*=)"
+            },
+            {
+              "include": "#for-context-variable"
+            },
+            {
+              "name": "keyword.operator.assignment.ts",
+              "match": "="
+            },
+            {
+              "include": "#punctuation-comma"
+            }
+          ]
+        }
+      ]
+    },
+    "for-context-variable": {
+      "match": "(?<![.$\\w])\\$(index|count|first|last|even|odd)(?![$\\w])",
+      "name": "variable.language.$1.ng"
+    },
+    "if-parameters": {
+      "begin": "\\G(?<=@if)\\s*(\\()",
+      "beginCaptures": {
+        "1": {
+          "name": "meta.brace.round.ts"
+        }
+      },
+      "end": "(?=\\))",
+      "patterns": [
+        {
+          "include": "#if-condition"
+        }
+      ]
+    },
+    "else-if-parameters": {
+      "begin": "(?:\\G|^)\\s*(if)\\s*(\\()",
+      "beginCaptures": {
+        "1": {
+          "name": "entity.other.html.ng.control-flow meta.ng-control-flow.prefix.html html-template.ng.control-flow.keyword"
+        },
+        "2": {
+          "name": "meta.brace.round.ts"
+        }
+      },
+      "end": "\\)",
+      "endCaptures": {
+        "0": {
+          "name": "meta.brace.round.ts"
+        }
+      },
+      "patterns": [
+        {
+          "include": "#if-condition"
+        }
+      ]
+    },
+    "if-condition": {
+      "patterns": [
+        {
+          "begin": "(?:(?<=;)|^)\\s*(as)\\s+",
+          "beginCaptures": {
+            "1": {
+              "name": "keyword.control.as.ts html-template.ng.control-flow.keyword"
+            }
+          },
+          "end": "(?=[;)])",
+          "patterns": [
+            {
+              "name": "variable.parameter.ts",
+              "match": "[_$[:alpha:]][_$[:alnum:]]*"
+            }
+          ]
+        },
+        {
+          "include": "#punctuation-semicolon"
+        },
+        {
+          "include": "#angular-expression"
         }
       ]
     },
@@ -9129,6 +9264,11 @@
           "include": "#tag-stuff"
         }
       ]
+    }
+  },
+  "injections": {
+    "L:meta.ng.control-flow.track -string -comment -meta.objectliteral": {
+      "include": "#for-context-variable"
     }
   }
 }

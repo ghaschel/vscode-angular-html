@@ -565,6 +565,35 @@ ANGULAR CLASS AND STYLE BINDINGS
 -->
 <p [style.--accent]="color()" [aria-label]="name"></p>
 
+ANGULAR CONTROL FLOW ALIASES
+
+@if (online && once()) { Connected }
+<!-- ^^^^^^ variable.other.property.ts
+-->
+@if (online) { Connected } @else if (once(); as other) { {{ other }} }
+<!--                                 ^^^^ entity.name.function.ts
+-->
+@let one = 1; @let iffy = condition;
+<!-- ^^^           ^^^^ variable.other.property.ts
+-->
+
+@if (data$ | async; as value) { {{ value }} }
+<!--                   ^^^^^ variable.parameter.ts
+-->
+@if (foo) { Hi } @else if (user(); as found) { {{ found.name }} }
+<!--                                  ^^^^^ variable.parameter.ts
+-->
+
+@for (item of items; track item.id; let i = $index) { {{ item }} }
+<!--                 ^^^^^ keyword.control.track.ts html-template.ng.control-flow.keyword
+-->
+@for (item of items; track $index; let idx = $index, last = $last) { {{ idx }} }
+<!--  ^^^^                             ^^^           ^^^^ variable.parameter.ts
+-->
+@for (item of items; track getId($index, item)) { {{ item }} }
+<!--                             ^^^^^^ variable.language.index.ng
+-->
+
 ANGULAR CONTROL FLOW
 
 @if (

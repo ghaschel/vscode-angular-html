@@ -1,0 +1,60 @@
+{
+  // Keep loop variables visible inside nested calls such as track itemId($index, item).
+  injections: {
+    'L:meta.ng.control-flow.track -string -comment -meta.objectliteral': { include: '#for-context-variable' },
+  },
+  repository: {
+    'for-parameters': {
+      begin: '\\G(?<=@for)\\s*(\\()',
+      beginCaptures: {
+        '1': { name: 'meta.brace.round.ts' },
+      },
+      end: '(?=\\))',
+      patterns: [
+        // Consume the space after "of" and "track" so a leading regex isn't read as division.
+        {
+          begin: '(?:([_$[:alpha:]][_$[:alnum:]]*)\\s+)?(of)\\s+',
+          beginCaptures: {
+            '1': { name: 'variable.parameter.ts' },
+            '2': { name: 'keyword.operator.expression.of.ts' },
+          },
+          end: '(?=[;)])',
+          patterns: [
+            { include: '#angular-expression' },
+          ],
+        },
+        // The loop variable can be on a separate line before "of".
+        { name: 'variable.parameter.ts', match: '[_$[:alpha:]][_$[:alnum:]]*' },
+        {
+          begin: ';',
+          beginCaptures: {
+            '0': { name: 'punctuation.terminator.statement.ts' },
+          },
+          end: '(?=[;)])',
+          patterns: [
+            {
+              name: 'meta.ng.control-flow.track',
+              begin: '(?:\\G|^)\\s*(track)\\s+',
+              beginCaptures: {
+                '1': { name: 'keyword.control.track.ts html-template.ng.control-flow.keyword' },
+              },
+              end: '(?=[;)])',
+              patterns: [
+                { include: '#angular-expression' },
+              ],
+            },
+            { name: 'storage.type.ts', match: 'let(?=\\s)' },
+            { name: 'variable.parameter.ts', match: '[_$[:alpha:]][_$[:alnum:]]*(?=\\s*=)' },
+            { include: '#for-context-variable' },
+            { name: 'keyword.operator.assignment.ts', match: '=' },
+            { include: '#punctuation-comma' },
+          ],
+        },
+      ],
+    },
+    'for-context-variable': {
+      match: '(?<![.$\\w])\\$(index|count|first|last|even|odd)(?![$\\w])',
+      name: 'variable.language.$1.ng',
+    },
+  },
+}

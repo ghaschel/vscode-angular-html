@@ -2,7 +2,7 @@
   repository: {
     'control-flow-expression-no-parenthesis': {
       name: 'control-flow.ng',
-      begin: '((@)([a-zA-Z]+))\\s*(?!\\()',
+      begin: '((@)([a-zA-Z]+))(?:(?<=@defer)\\s+(on\\s+))?\\s*(?!\\()',
       beginCaptures: {
         '2': {
           name: 'entity.other.html.ng.control-flow meta.ng-control-flow.prefix.html html-template.ng.control-flow.prefix',
@@ -11,7 +11,7 @@
           name: 'entity.other.html.ng.control-flow meta.ng-control-flow.prefix.html html-template.ng.control-flow.keyword',
         },
         '4': {
-          name: 'meta.brace.round.ts',
+          name: 'keyword.control.on.ts',
         },
       },
       end: '(\\s*\\{|;)',
@@ -21,14 +21,7 @@
         },
       },
       patterns: [
-        {
-          name: 'keyword.control.on.ts',
-          match: '\\s*(on)\\s*',
-        },
-        {
-          name: 'entity.other.html.ng.control-flow meta.ng-control-flow.prefix.html html-template.ng.control-flow.keyword',
-          match: '\\s*(if)\\s*',
-        },
+        { include: '#else-if-parameters' },
         {
           include: '#angular-expression',
         },

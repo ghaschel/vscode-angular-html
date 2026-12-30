@@ -27,19 +27,13 @@
         { include: '#defer-parameters' },
         { include: '#defer-timing-parameters' },
         { include: '#error-parameters' },
+        { include: '#if-parameters' },
+        { include: '#for-parameters' },
         {
           match: '\\G\\s*(\\()',
           captures: {
             '1': { name: 'meta.brace.round.ts' },
           },
-        },
-        {
-          name: 'keyword.control.on.ts',
-          match: '\\s*(on)\\s*',
-        },
-        // Consume the space after a clause keyword so a leading regex isn't read as division.
-        {
-          match: '(?<=\\btrack|\\bof)\\s+(?=/)',
         },
         {
           include: '#angular-expression',

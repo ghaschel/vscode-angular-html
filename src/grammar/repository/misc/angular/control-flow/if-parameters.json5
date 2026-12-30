@@ -1,0 +1,42 @@
+{
+  repository: {
+    'if-parameters': {
+      begin: '\\G(?<=@if)\\s*(\\()',
+      beginCaptures: {
+        '1': { name: 'meta.brace.round.ts' },
+      },
+      end: '(?=\\))',
+      patterns: [{ include: '#if-condition' }],
+    },
+    // @else starts a block without parentheses. An optional "if" owns its parentheses.
+    'else-if-parameters': {
+      begin: '(?:\\G|^)\\s*(if)\\s*(\\()',
+      beginCaptures: {
+        '1': { name: 'entity.other.html.ng.control-flow meta.ng-control-flow.prefix.html html-template.ng.control-flow.keyword' },
+        '2': { name: 'meta.brace.round.ts' },
+      },
+      end: '\\)',
+      endCaptures: {
+        '0': { name: 'meta.brace.round.ts' },
+      },
+      patterns: [{ include: '#if-condition' }],
+    },
+    'if-condition': {
+      patterns: [
+        // An "as" clause declares a local variable in the block.
+        {
+          begin: '(?:(?<=;)|^)\\s*(as)\\s+',
+          beginCaptures: {
+            '1': { name: 'keyword.control.as.ts html-template.ng.control-flow.keyword' },
+          },
+          end: '(?=[;)])',
+          patterns: [
+            { name: 'variable.parameter.ts', match: '[_$[:alpha:]][_$[:alnum:]]*' },
+          ],
+        },
+        { include: '#punctuation-semicolon' },
+        { include: '#angular-expression' },
+      ],
+    },
+  },
+}
